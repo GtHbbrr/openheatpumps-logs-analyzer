@@ -3,14 +3,31 @@ const https = require('https');
 
 function fetchOnce(url) {
   return new Promise((res, rej) => {
-    https.get(url, { headers: { 'User-Agent': 'Node-Analyzer' } }, (r) => {
+    const req = https.get(url, { headers: { 'User-Agent': 'Node-Analyzer' } }, (r) => {
       let d = '';
       r.on('data', chunk => d += chunk);
       r.on('end', () => {
-        console.log('STATUS:', r.statusCode, 'URL:', url);
-        res(d);
+        if (r.statusCode >= 200 && r.statusCode < 300) {
+          return res(d);
+        }
+        const err = new Error(`HTTP ${r.statusCode} op ${url}: ${d.slice(0, 300)}`);
+        err.status = r.statusCode;
+        // Alleen tijdelijke fouten zijn de moeite van een retry waard.
+        // 403 (rate limit) en 404 lossen niet op binnen 2 seconden.
+        err.retryable = r.statusCode === 429 || r.statusCode >= 500;
+        err.retryAfter = Number(r.headers['retry-after']) || null;
+        rej(err);
       });
-    }).on('error', rej);
+    });
+
+    req.on('error', (e) => {
+      e.retryable = true; // netwerkfout: altijd opnieuw proberen
+      rej(e);
+    });
+
+    req.setTimeout(20000, () => {
+      req.destroy(new Error(`Timeout na 20s op ${url}`));
+    });
   });
 }
 
@@ -19,8 +36,12 @@ async function fetchText(url, retries = 3) {
     try {
       return await fetchOnce(url);
     } catch (e) {
-      if (i === retries) throw e;
-      await new Promise(r => setTimeout(r, 600 * i));
+      const isLaatste = i === retries;
+      if (isLaatste || !e.retryable) throw e;
+
+      const wacht = e.retryAfter ? e.retryAfter * 1000 : 600 * i;
+      console.warn(`Poging ${i}/${retries} faalde — opnieuw over ${wacht}ms (${e.message.slice(0, 100)})`);
+      await new Promise(r => setTimeout(r, wacht));
     }
   }
 }
