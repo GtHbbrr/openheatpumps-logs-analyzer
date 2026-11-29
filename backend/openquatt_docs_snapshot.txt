@@ -1,6 +1,58 @@
-[OpenQuatt docs snapshot | fw: v0.62.0 | fetched: 2026-11-27T08:46:23.309Z]
+[OpenQuatt docs snapshot | fw: v0.62.0 | fetched: 2026-11-29T21:43:49.421Z]
 
 ---OPEN ISSUES---
+
+issue #1034: [Bug] OpenTherm: statuspil ‘Wacht’ slecht leesbaar in licht thema - ## Probleem In het lichte thema is de statuspil Wacht rechtsboven in de kaart Ondersteuning · OpenTherm → CV-ketel / boiler slecht leesbaar. De lichtgele tekst heeft weinig contrast met de lichtbeige achtergrond van de pil.
+
+issue #1034: [Bug] OpenTherm: statuspil ‘Wacht’ slecht leesbaar in licht thema - <img width="702" height="469" alt="image" src="https://github.com/user-attachments/assets/73245b30-a93b-46e9-8067-ab682508bfd7" /
+
+issue #1034: [Bug] OpenTherm: statuspil ‘Wacht’ slecht leesbaar in licht thema - ## Reproduceren 1. Open de webinterface in het lichte thema en ga naar de OpenTherm-ketelkaart. 2. Bekijk de kaart wanneer de warmtevraag tijdelijk is geblokkeerd. In het gemelde voorbeeld staat onderaan CM3 OpenTherm waiting for heating window en toont de pil Wacht .
+
+issue #1034: [Bug] OpenTherm: statuspil ‘Wacht’ slecht leesbaar in licht thema - ## Verwacht De tekst Wacht is ook in het lichte thema direct leesbaar. Controleer dat de status in het donkere thema leesbaar blijft. Dit is een weergaveprobleem; de ketelregeling hoeft niet te veranderen.
+
+issue #1034: [Bug] OpenTherm: statuspil ‘Wacht’ slecht leesbaar in licht thema - Verwant: in [#1006](https://github.com/OpenQuatt/OpenQuatt/issues/1006#issuecomment-7253703347) is dit oorspronkelijk gemeld door @KalyanVeno
+
+issue #1029 (bug): [Bug] Instellen uitgesloten frequentiebereiken werkt niet - Zoals de titel al aangeeft, het instellen van de uitgesloten frequentiebereiken werkt niet in v0.62.0 via instellingen en dan onder "Installatie". Zie filmpje.
+
+issue #1029 (bug): [Bug] Instellen uitgesloten frequentiebereiken werkt niet - In het wijzigingslogboek komen wel nieuwe entries, dus het wekt de indruk dat de instellingen wel opgeslagen worden, maar ik twijfel of dit écht gebeurt, aangezien er onderin ook een grijze tekst "Geen frequentiebereik ingesteld" blijft staan, ook na het verversen van de pagina.
+
+issue #1029 (bug): [Bug] Instellen uitgesloten frequentiebereiken werkt niet - https://github.com/user-attachments/assets/6399e4aa-c024-46b5-aaa5-95aa056cee2c
+
+issue #1025: Onderzoek LoadStoreAlignment-panic in esp_vfs_write tijdens OTA-shutdown op Q Duo (W5500) - Tijdens de fysieke HIL-validatie van #1019 is een intermitterende panic tijdens een OTA-herstart waargenomen. De panic is vervolgens gereproduceerd met exact hetzelfde BSS-uit-image in beide OTA-slots . De wijziging uit #1019 ( CONFIG SPIRAM ALLOW BSS SEG EXTERNAL MEMORY=y ) was dus niet actief in de draaiende of de te installeren firmware bij deze reproductie.
+
+issue #1025: Onderzoek LoadStoreAlignment-panic in esp_vfs_write tijdens OTA-shutdown op Q Duo (W5500) - Dit issue legt de bestaande baseline-fout en het vervolgonderzoek afzonderlijk vast. De gereproduceerde crash is geen aangetoonde regressie door #1019 en vormt op zichzelf geen merge-blocker voor die PR. De precieze oorzaak is nog niet vastgesteld; een eventuele invloed van de BSS-optie op de frequentie van deze fout is hiermee niet onderzocht.
+
+issue #1025: Onderzoek LoadStoreAlignment-panic in esp_vfs_write tijdens OTA-shutdown op Q Duo (W5500) - - Q Duo / Heatpump Controller Q, ESP32-S3, W5500 Ethernet, ESPHome 2026.11.1, OpenQuatt v0.62.0 (HIL-build). - Configuratiehash 0xa523bfc3 (2770583491); exacte SDK-configuratie: # CONFIG SPIRAM ALLOW BSS SEG EXTERNAL MEMORY is not set . - Buildmanifest: bronrevisie 9579f2702de4ba183320ca04c442cd6e67b89946 (de testconfiguratie van deze build heeft BSS uit); OTA-image SHA256 86dca1690d0897212919c3f33c3131837711e732b3b2beb70d01ccc3e496aadf . - ELF SHA256 042d9a586002fdde640f1b3c68cdaeb2ff40ccb755f9b78cf135181bb7bd4cdf , gelijk aan de gerapporteerde build-ID. - Twee reguliere same-image OTA's en een OTA met overlappende HTTPS-check/webbelasting gaven een normale softwareherstart. De vierde poging volgde na Ethernet → WiFi → Ethernet met web/HTTPS en native API-logsubscription actief. - De OTA-upload slaagde; de panic trad tijdens het gecontroleerde afsluiten van de oude firmware op. De controller startte op het andere OTA-slot en publiceerde het crashrapport via MQTT. De oorspronkelijke labfirmware en instellingen zijn daarna hersteld. - Geschat resetmoment: 27 november 2026, 20:04:34 UTC. De netwerkwisseling is een mogelijke trigger, nog geen bewezen noodzakelijke voorwaarde.
+
+issue #1025: Onderzoek LoadStoreAlignment-panic in esp_vfs_write tijdens OTA-shutdown op Q Duo (W5500) - text Reason: Fault - LoadStoreAlignment (cause 9) Crashed core: 1 PC: 0x420088D5 EXCVADDR: 0x403773C1
+
+issue #1025: Onderzoek LoadStoreAlignment-panic in esp_vfs_write tijdens OTA-shutdown op Q Duo (W5500) - De backtrace is gedecodeerd met addr2line -pfiaC op de exact gematchte ELF:
+
+issue #1025: Onderzoek LoadStoreAlignment-panic in esp_vfs_write tijdens OTA-shutdown op Q Duo (W5500) - | Adres | Functie | Bronregel | | --- | --- | --- | | 0x420088D5 | esp vfs write | vfs.c:982 | | 0x420088D2 | esp vfs write | vfs.c:979 | | 0x4216E666 | swrite | stdio.c:94 | | 0x4216DBBD | sflush r | fflush.c:224 | | 0x4216DC0F | fflush r | fflush.c:278 | | 0x4216E23D | sfvwrite r | fvwrite.c:251 | | 0x4216E2AE | fwrite r | fwrite.c:137 | | 0x4216E2FD | fwrite | fwrite.c:177 | | 0x4207EA59 | Logger::write to console / write msg | logger esp32.h:19 | | 0x4207EE46 | Logger::log vprintf | logger.cpp:63 | | 0x4200BD1D | esp log printf | log.cpp:34 | | 0x42078533 | EthernetComponent::powerdown | ethernet component esp32.cpp:1122 | | 0x4207856D | EthernetComponent::on powerdown | ethernet component.h:135 | | 0x4217A1D5 | Application::run powerdown hooks | application.cpp:324 | | 0x4200A85B | Application::safe shutdown | application.cpp:310 | | 0x4200A87A | Application::safe reboot | application.cpp:303 | | 0x42076A5C | ESPHomeOTAComponent::handle data | ota esphome.cpp:694 |
+
+issue #1025: Onderzoek LoadStoreAlignment-panic in esp_vfs_write tijdens OTA-shutdown op Q Duo (W5500) - De fout ontstaat bij consolelogging vanuit Ethernet-powerdown, waarschijnlijk bij het logbericht Powering down ethernet PHY , voordat de PHY daadwerkelijk wordt uitgeschakeld. De foutinstructie is l32i.n a8, a7, 4 . Daaruit volgt een ongeldige, niet 4-byte-uitgelijnde pointerwaarde a7 = 0x403773BD (EXCVADDR minus 4).
+
+issue #1025: Onderzoek LoadStoreAlignment-panic in esp_vfs_write tijdens OTA-shutdown op Q Duo (W5500) - Opvallend: 0x403773BD ligt in xt lowint1 (xtensa vectors.S:1257) en is het terugkeeradres van de call0 frxt int enter op 0x403773BA . Dit is uitvoerbare interruptcode en geen geldige VFS-datapointer.
+
+issue #1025: Onderzoek LoadStoreAlignment-panic in esp_vfs_write tijdens OTA-shutdown op Q Duo (W5500) - De linker map plaatst de VFS-pointertabel s vfs op 0x3FC9EF60 , vlak onder de statische loop-taskstack van 8 KiB. Een stackoverschrijving of registercorruptie is daardoor een relevante hypothese. Niet bewezen is of de VFS-tabel zelf is overschreven, de verkeerde entry is geselecteerd, of de pointer in een register corrupt raakte. Een race in netwerk-/VFS-afhandeling blijft eveneens mogelijk.
+
+issue #1025: Onderzoek LoadStoreAlignment-panic in esp_vfs_write tijdens OTA-shutdown op Q Duo (W5500) - Er waren geen gemelde allocatiefouten; vóór de panic was nog circa 83,7 KiB vrij intern RAM, het grootste vrije interne blok was 38 KiB en de laatst gemeten loop-taskstackreserve was 3822 B (HTTPD: 452 B). De metingen sluiten een kortstondige overflow/corruptie tijdens shutdown niet uit, maar vormen ook geen bewijs daarvan.
+
+issue #1025: Onderzoek LoadStoreAlignment-panic in esp_vfs_write tijdens OTA-shutdown op Q Duo (W5500) - De SDK-configuratie gebruikt stack-canaries, maar geen end-of-stack hardwarewatchpoint, geen compiler-stackprotector en geen heap-poisoning.
+
+issue #1025: Onderzoek LoadStoreAlignment-panic in esp_vfs_write tijdens OTA-shutdown op Q Duo (W5500) - - [ ] Reproduceer op fysieke HIL met BSS uit: same-image OTA over Ethernet, met en zonder Ethernet → WiFi → Ethernet, en afzonderlijk HTTPS-, web- en API-logbelasting. Leg per variant het aantal pogingen en resets vast. - [ ] Verzamel een volledige registerdump en indien mogelijk een core dump, inclusief actuele SP, stackgrenzen en VFS-tabel. Controleer of het adres uit de tabel komt of pas in een register ontstaat. - [ ] Test diagnostisch CONFIG FREERTOS WATCHPOINT END OF STACK , compiler-stackbescherming en heap-poisoning; bewaak de extra geheugenkosten en test wijzigingen afzonderlijk. - [ ] Test afzonderlijk een grotere loop-taskstack (8 → 16 KiB) en zo nodig een grotere interruptstack. Het verdwijnen van de crash is niet op zichzelf bewijs van de oorzaak. - [ ] Overweeg een hardwarematige schrijf-watchpoint op de relevante s vfs -entry (rekening houdend met beide cores); traceer de VFS-lifecycle rond netwerk- en OTA-shutdown. - [ ] Test zonder consolelogging ( logger.baud rate: 0 ) als isolatieproef, niet als definitieve oplossing: dit kan de zichtbare fout maskeren. - [ ] Vergelijk na isolatie ook met BSS aan en beoordeel of dit upstream in ESPHome of ESP-IDF thuishoort. - [ ] Bewaar bij reproducties de gematchte ELF, linker map, SDK-configuratie, imagehashes en HIL-logs; verbeter zo nodig crashtelemetrie voor build-target, broncommit, crash-uptime en timestamp (deze wijken af of ontbreken in het huidige rapport).
+
+issue #1025: Onderzoek LoadStoreAlignment-panic in esp_vfs_write tijdens OTA-shutdown op Q Duo (W5500) - Oorzaak of concrete foutconditie aantoonbaar isoleren, een gerichte oplossing valideren op de fysieke Q Duo en regressietests toevoegen waar haalbaar. Niet alleen het logbericht weghalen of de panic onderdrukken. De onafhankelijke WiFi-power-on/AP-fallback-validatie uit de review van #1019 blijft onderdeel van die PR.
+
+issue #1025: Onderzoek LoadStoreAlignment-panic in esp_vfs_write tijdens OTA-shutdown op Q Duo (W5500) - Bewijsmateriaal beschikbaar bij de maintainer: panic crash.zip (exact image, linker map, sdkconfig, crash-evidence.json, HIL-rapport en logs) en openquatt-test.elf . Ruwe installatie-identifiers en lokale netwerkgegevens zijn bewust niet in dit publieke issue opgenomen.
+
+issue #1021 (bug): Constante melding "Capaciteit begrenst" - In het overzicht onder het kopje verwarmen staat constant de melding Capaciteit begrenst. Het is hierbij niet duidelijk wat de begrenzing is. Dit kan het elektrisch vermogen, verwarmingsvermogen, compressorfrequentie of maximum temperatuur zijn (en wellicht een begrenzing van de buitenunit zelf om de techniek te beschermen?)
+
+issue #1021 (bug): Constante melding "Capaciteit begrenst" - Wat meet context waarom de capaciteit begrenst is, is misschien nuttig.
+
+issue #1021 (bug): Constante melding "Capaciteit begrenst" - [openquatt-debug-recording-2026-11-27 14-18-08-000Z.oqdebug.json](https://github.com/user-attachments/files/35516794/openquatt-debug-recording-2026-11-27 14-18-08-000Z.oqdebug.json)
+
+issue #1021 (bug): Constante melding "Capaciteit begrenst" - <img width="1481" height="654" alt="Scherm­afbeelding 2026-11-27 om 14 59 09" src="https://github.com/user-attachments/assets/3ee0bfea-af46-4412-b3fa-62903e48ff92" /
 
 issue #1008: [Feature] CiC JSON-feed uitval veroorzaakt onnodige systeemstops: verzoek om bron-hold mechanisme - Beschrijving: De huidige regeling van OpenQuatt is te rigide bij het verwerken van korte onderbrekingen in de CiC JSON-feed. Wanneer de CiC-feed (bijv. door een korte netwerk-hapering) langer dan 15 seconden geen nieuwe data levert (cicJsonFeedOk: false), markeert de bronresolver (oq sensor sources) de waarden voor roomTemp en setpoint direct als ongeldig. Dit resulteert in een onmiddellijke afbouw van de warmtevraag naar 0 W en het abrupt afbreken van de compressorrun.
 
