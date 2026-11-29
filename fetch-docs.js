@@ -6,7 +6,10 @@ function fetchOnce(url) {
     https.get(url, { headers: { 'User-Agent': 'Node-Analyzer' } }, (r) => {
       let d = '';
       r.on('data', chunk => d += chunk);
-      r.on('end', () => res(d));
+      r.on('end', () => {
+        console.log('STATUS:', r.statusCode, 'URL:', url);
+        res(d);
+      });
     }).on('error', rej);
   });
 }
