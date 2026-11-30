@@ -1,4 +1,4 @@
-[OpenQuatt docs snapshot | fw: v0.62.0 | fetched: 2026-11-29T22:37:20.648Z]
+[OpenQuatt docs snapshot | fw: v0.62.0 | fetched: 2026-11-30T08:39:10.717Z]
 
 ---OPEN ISSUES---
 
@@ -11,12 +11,6 @@ issue #1034: [Bug] OpenTherm: statuspil ‘Wacht’ slecht leesbaar in licht the
 issue #1034: [Bug] OpenTherm: statuspil ‘Wacht’ slecht leesbaar in licht thema - ## Verwacht De tekst Wacht is ook in het lichte thema direct leesbaar. Controleer dat de status in het donkere thema leesbaar blijft. Dit is een weergaveprobleem; de ketelregeling hoeft niet te veranderen.
 
 issue #1034: [Bug] OpenTherm: statuspil ‘Wacht’ slecht leesbaar in licht thema - Verwant: in [#1006](https://github.com/OpenQuatt/OpenQuatt/issues/1006#issuecomment-7253703347) is dit oorspronkelijk gemeld door @KalyanVeno
-
-issue #1029 (bug): [Bug] Instellen uitgesloten frequentiebereiken werkt niet - Zoals de titel al aangeeft, het instellen van de uitgesloten frequentiebereiken werkt niet in v0.62.0 via instellingen en dan onder "Installatie". Zie filmpje.
-
-issue #1029 (bug): [Bug] Instellen uitgesloten frequentiebereiken werkt niet - In het wijzigingslogboek komen wel nieuwe entries, dus het wekt de indruk dat de instellingen wel opgeslagen worden, maar ik twijfel of dit écht gebeurt, aangezien er onderin ook een grijze tekst "Geen frequentiebereik ingesteld" blijft staan, ook na het verversen van de pagina.
-
-issue #1029 (bug): [Bug] Instellen uitgesloten frequentiebereiken werkt niet - https://github.com/user-attachments/assets/6399e4aa-c024-46b5-aaa5-95aa056cee2c
 
 issue #1025: Onderzoek LoadStoreAlignment-panic in esp_vfs_write tijdens OTA-shutdown op Q Duo (W5500) - Tijdens de fysieke HIL-validatie van #1019 is een intermitterende panic tijdens een OTA-herstart waargenomen. De panic is vervolgens gereproduceerd met exact hetzelfde BSS-uit-image in beide OTA-slots . De wijziging uit #1019 ( CONFIG SPIRAM ALLOW BSS SEG EXTERNAL MEMORY=y ) was dus niet actief in de draaiende of de te installeren firmware bij deze reproductie.
 
