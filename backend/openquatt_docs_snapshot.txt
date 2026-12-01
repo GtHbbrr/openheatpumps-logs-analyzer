@@ -1,16 +1,6 @@
-[OpenQuatt docs snapshot | fw: v0.62.0 | fetched: 2026-11-30T08:39:10.717Z]
+[OpenQuatt docs snapshot | fw: v0.62.0 | fetched: 2026-12-01T16:15:11.524Z]
 
 ---OPEN ISSUES---
-
-issue #1034: [Bug] OpenTherm: statuspil ‘Wacht’ slecht leesbaar in licht thema - ## Probleem In het lichte thema is de statuspil Wacht rechtsboven in de kaart Ondersteuning · OpenTherm → CV-ketel / boiler slecht leesbaar. De lichtgele tekst heeft weinig contrast met de lichtbeige achtergrond van de pil.
-
-issue #1034: [Bug] OpenTherm: statuspil ‘Wacht’ slecht leesbaar in licht thema - <img width="702" height="469" alt="image" src="https://github.com/user-attachments/assets/73245b30-a93b-46e9-8067-ab682508bfd7" /
-
-issue #1034: [Bug] OpenTherm: statuspil ‘Wacht’ slecht leesbaar in licht thema - ## Reproduceren 1. Open de webinterface in het lichte thema en ga naar de OpenTherm-ketelkaart. 2. Bekijk de kaart wanneer de warmtevraag tijdelijk is geblokkeerd. In het gemelde voorbeeld staat onderaan CM3 OpenTherm waiting for heating window en toont de pil Wacht .
-
-issue #1034: [Bug] OpenTherm: statuspil ‘Wacht’ slecht leesbaar in licht thema - ## Verwacht De tekst Wacht is ook in het lichte thema direct leesbaar. Controleer dat de status in het donkere thema leesbaar blijft. Dit is een weergaveprobleem; de ketelregeling hoeft niet te veranderen.
-
-issue #1034: [Bug] OpenTherm: statuspil ‘Wacht’ slecht leesbaar in licht thema - Verwant: in [#1006](https://github.com/OpenQuatt/OpenQuatt/issues/1006#issuecomment-7253703347) is dit oorspronkelijk gemeld door @KalyanVeno
 
 issue #1025: Onderzoek LoadStoreAlignment-panic in esp_vfs_write tijdens OTA-shutdown op Q Duo (W5500) - Tijdens de fysieke HIL-validatie van #1019 is een intermitterende panic tijdens een OTA-herstart waargenomen. De panic is vervolgens gereproduceerd met exact hetzelfde BSS-uit-image in beide OTA-slots . De wijziging uit #1019 ( CONFIG SPIRAM ALLOW BSS SEG EXTERNAL MEMORY=y ) was dus niet actief in de draaiende of de te installeren firmware bij deze reproductie.
 
@@ -286,7 +276,7 @@ issue #955 (enhancement): [Feature] Langer doorverwarmen: koude start gedraagt z
 
 issue #955 (enhancement): [Feature] Langer doorverwarmen: koude start gedraagt zich als warme start - - Never start a stopped heat pump at a level above F1 for the optional extension margin. - Never bypass the restart cooldown after a stop. - Never feed the extension floor into the house-demand model or boiler deficit (already separated through base requested w / house requested w ). - Never turn the fresh start into a permanent "heat whenever above setpoint" rule. - F1 unavailable means "no fresh start", not "start at the next available level".
 
-issue #955 (enhancement): [Feature] Langer doorverwarmen: koude start gedraagt zich als warme start - Assume setpoint 21.0 °C, stop margin +0.5 °C, cold edge 20.8 °C, F1 = 1,700 W, base demand 600 W.
+issue #955 (enhancement): [Feature] Langer doorverwarmen: koude start gedraagt zich als warme start - Assume setpoint 21.0 °C, stop margin +0.5 ��C, cold edge 20.8 °C, F1 = 1,700 W, base demand 600 W.
 
 issue #955 (enhancement): [Feature] Langer doorverwarmen: koude start gedraagt zich als warme start - | Situation | Today | With the change | |---|---|---| | Boot, room 21.2 °C, F1 available | idle until 20.8 °C (or normal demand if feedforward is high enough) | start at F1, status extending , stop at 21.5 °C | | Boot, room 21.2 °C, F1 unavailable (minimum level 3) | idle until 20.8 °C / normal demand | unchanged; no fresh start | | Boot, room 21.6 °C (above stop) | idle | no start while above stop; if the opportunity persists, start when the room enters the band | | Run stops at 21.5 °C, room 21.4 °C | wait until warm restart c (21.3 °C), then warm restart if base 0 | unchanged: the fresh-start opportunity was consumed by the run | | Normal run started earlier, then stopped | normal cooldown | unchanged: no second fresh start |
 
