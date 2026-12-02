@@ -1,6 +1,12 @@
-[OpenQuatt docs snapshot | fw: v0.63.0 | fetched: 2026-12-02T13:29:01.022Z]
+[OpenQuatt docs snapshot | fw: v0.63.0 | fetched: 2026-12-02T21:42:21.864Z]
 
 ---OPEN ISSUES---
+
+issue #1047: Schakel alle Chill-entiteiten standaard uit in Home Assistant - Zet disabled by default: true op alle 71 Chill-entiteiten die OpenQuatt via ESPHome aan Home Assistant aanbiedt. Wie een Chill heeft, kan de gewenste entiteiten zelf inschakelen in Home Assistant.
+
+issue #1047: Schakel alle Chill-entiteiten standaard uit in Home Assistant - De meeste OpenQuatt-gebruikers hebben (nog) geen Chill. Toch biedt de firmware beide Chill-slots ook zonder gekoppelde Chill aan. Op dev ( 53fb0720 ) gaat het om 30 entiteiten per slot en 11 algemene entiteiten. Ze staan nu alle 71 standaard ingeschakeld, waarvan er 21 onder Controls verschijnen. [Coördinatie](https://github.com/OpenQuatt/OpenQuatt/blob/53fb0720e9853347ca99eea81fe57ed2f7fd13c9/openquatt/oq chill coordination.yaml#L53-L342) · [Transport](https://github.com/OpenQuatt/OpenQuatt/blob/53fb0720e9853347ca99eea81fe57ed2f7fd13c9/openquatt/oq chill transport.yaml#L34-L193)
+
+issue #1047: Schakel alle Chill-entiteiten standaard uit in Home Assistant - - Bij de eerste registratie in Home Assistant staan alle Chill-entiteiten standaard uit, ook bij een installatie met een gekoppelde Chill. - Gebruikers kunnen elke Chill-entiteit afzonderlijk inschakelen. Bestaande entiteits-ID’s blijven behouden en Home Assistant behoudt de keuzes voor eerder geregistreerde entiteiten. [Home Assistant-entiteitsregister](https://contributors.home-assistant.io/core/entities/registry/#enabled-and-visible-by-default) - Controleer bij een nieuwe registratie zonder Chill dat er geen actieve Chill-entiteiten op de apparaatpagina staan. Controleer met een gekoppelde Chill dat handmatig inschakelen werkt en bij een upgrade dat bestaande keuzes behouden blijven.
 
 issue #1025: Onderzoek LoadStoreAlignment-panic in esp_vfs_write tijdens OTA-shutdown op Q Duo (W5500) - Tijdens de fysieke HIL-validatie van #1019 is een intermitterende panic tijdens een OTA-herstart waargenomen. De panic is vervolgens gereproduceerd met exact hetzelfde BSS-uit-image in beide OTA-slots . De wijziging uit #1019 ( CONFIG SPIRAM ALLOW BSS SEG EXTERNAL MEMORY=y ) was dus niet actief in de draaiende of de te installeren firmware bij deze reproductie.
 
