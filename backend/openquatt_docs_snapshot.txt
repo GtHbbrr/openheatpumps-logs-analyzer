@@ -1,6 +1,14 @@
-[OpenQuatt docs snapshot | fw: v0.64.0 | fetched: 2026-12-08T10:02:00.422Z]
+[OpenQuatt docs snapshot | fw: v0.64.0 | fetched: 2026-12-08T10:59:57.917Z]
 
 ---OPEN ISSUES---
+
+issue #1057 (bug): [Bug] Flow naar 1600 L/h tijdens of na update naar 0.64 - Zoals besproken in Discord, ik zag direct na het updaten van 0.63 naar 0.64 mn flow op 1600 L/h staan. Dit werd ondersteund met hoge watts voor de pomp, volgens mij iets van 110W voor de Duo. Dit liep na het updaten weer terug naar mijn default van 850 L/h ingesteld met een setpoint.
+
+issue #1057 (bug): [Bug] Flow naar 1600 L/h tijdens of na update naar 0.64 - [openquatt-debug-recording-2026-12-08 10-03-57-000Z.oqdebug.json](https://github.com/user-attachments/files/36030522/openquatt-debug-recording-2026-12-08 10-03-57-000Z.oqdebug.json)
+
+issue #1057 (bug): [Bug] Flow naar 1600 L/h tijdens of na update naar 0.64 - [open-quatt-ota-update-log.txt](https://github.com/user-attachments/files/36030753/open-quatt-ota-update-log.txt)
+
+issue #1057 (bug): [Bug] Flow naar 1600 L/h tijdens of na update naar 0.64 - Wat ik had verwacht is dat dit hetzelfde blijft. Een update en het stilzetten van 2 units zou niet de flow naar 1600 hoeven brengen.
 
 issue #1025: Onderzoek LoadStoreAlignment-panic in esp_vfs_write tijdens OTA-shutdown op Q Duo (W5500) - Tijdens de fysieke HIL-validatie van #1019 is een intermitterende panic tijdens een OTA-herstart waargenomen. De panic is vervolgens gereproduceerd met exact hetzelfde BSS-uit-image in beide OTA-slots . De wijziging uit #1019 ( CONFIG SPIRAM ALLOW BSS SEG EXTERNAL MEMORY=y ) was dus niet actief in de draaiende of de te installeren firmware bij deze reproductie.
 
