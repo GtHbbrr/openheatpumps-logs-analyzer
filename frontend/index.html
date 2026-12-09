@@ -2168,7 +2168,28 @@ function parseMarkdown(tekst) {
                                 if (startIdx > 0) {
                                     const st = new Map((msg.logData.initial || []).map(([k, v]) => [Number(k), v]));
                                     for (let k = 0; k < startIdx; k++) (rawSamples[k][1] || []).forEach(([col, val]) => st.set(Number(col), val));
-                                    msg.logData = Object.assign({}, msg.logData, { initial: Array.from(st.entries()), samples: rawSamples.slice(startIdx) });
+                                    const slicedSamples = rawSamples.slice(startIdx);
+                                    const sliceDurationS = Math.max(10, Math.round(lastS - times[startIdx]));
+                                    const updatedRecording = Object.assign({}, msg.logData.recording || {}, {
+                                        sample_count: slicedSamples.length,
+                                        duration_s: sliceDurationS
+                                    });
+                                    delete updatedRecording.started_at;
+                                    const filteredEvents = Array.isArray(msg.logData.events)
+                                        ? msg.logData.events.filter(ev => {
+                                            const evUptime = Array.isArray(ev) ? Number(ev[0]) : Number(ev?.uptimeMs ?? ev?.t ?? Infinity);
+                                            return isNaN(evUptime) || (evUptime / 1000) >= times[startIdx];
+                                        })
+                                        : msg.logData.events;
+                                    msg.logData = Object.assign({}, msg.logData, {
+                                        initial: Array.from(st.entries()),
+                                        samples: slicedSamples,
+                                        recording: updatedRecording,
+                                        events: filteredEvents,
+                                        sample_count: slicedSamples.length,
+                                        duration_s: sliceDurationS
+                                    });
+                                    delete msg.logData.started_at;
                                 }
                             }
                             actualMins = Math.max(1, Math.round((lastS - times[startIdx]) / 60));
@@ -2729,6 +2750,7 @@ if (false) {
     </script>
   </body>
 </html>
+
 
 
 
