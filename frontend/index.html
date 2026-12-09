@@ -1373,7 +1373,7 @@ function parseMarkdown(tekst) {
                                 activeSessionModel = d.model;
                             }
 
-                            outputBox.innerHTML += `<br><br><div class="text-xs text-gray-500 mb-1">🤖 Beantwoord via model: ${d.model.toUpperCase()}</div><div><span class="inline-block text-sm max-w-[95%]">${parseMarkdown(d.diagnose)}</span></div><div class="mt-2"><button type="button" onclick="document.getElementById('btn-share')?.click()" class="text-[11px] text-orange-400 hover:text-orange-300 underline cursor-pointer">🔗 Deel deze analyse</button></div>`;                            
+                            outputBox.innerHTML += `<br><br><div class="text-xs text-gray-500 mb-1">🤖 Beantwoord via model: ${d.model.toUpperCase()}</div><div><span class="inline-block text-sm max-w-[95%]">${parseMarkdown(d.diagnose)}</span></div><div class="mt-2"><button type="button" onclick="document.getElementById('btn-share')?.click()" class="text-[11px] text-orange-400 hover:text-orange-300 underline cursor-pointer">🔗 Deel deze analyse (7 dagen geldig)</button></div>`;                            
                             chatHistory.push({ role: "model", parts: [{ text: d.diagnose }] });                        
                             
                             if (usedModelBadge) {
@@ -1533,7 +1533,7 @@ document.addEventListener('click', (e) => {
                             const oudeFouten = outputBox.querySelectorAll('.error-msg');
                             oudeFouten.forEach(fout => fout.remove());
         
-                            outputBox.innerHTML += `<br><br><div class="text-xs text-gray-500 mb-1">🤖 Beantwoord via model: ${d.model.toUpperCase()}</div><div><span class="inline-block text-sm max-w-[95%]">${parseMarkdown(d.diagnose)}</span></div><div class="mt-2"><button type="button" onclick="document.getElementById('btn-share')?.click()" class="text-[11px] text-orange-400 hover:text-orange-300 underline cursor-pointer">🔗 Deel deze analyse</button></div>`;
+                            outputBox.innerHTML += `<br><br><div class="text-xs text-gray-500 mb-1">🤖 Beantwoord via model: ${d.model.toUpperCase()}</div><div><span class="inline-block text-sm max-w-[95%]">${parseMarkdown(d.diagnose)}</span></div><div class="mt-2"><button type="button" onclick="document.getElementById('btn-share')?.click()" class="text-[11px] text-orange-400 hover:text-orange-300 underline cursor-pointer">🔗 Deel deze analyse (7 dagen geldig)</button></div>`;
                             chatHistory.push({ role: "model", parts: [{ text: d.diagnose }] });
                             if (d.status === "error" || String(d.diagnose || "").includes("Het is even druk")) {
                                 const laatsteUserMsg = [...chatHistory].reverse().find(m => m.role === "user" && m.parts?.[0]?.text);
@@ -2730,6 +2730,7 @@ if (false) {
     </script>
   </body>
 </html>
+
 
 
 
