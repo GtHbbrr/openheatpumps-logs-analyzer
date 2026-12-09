@@ -6719,6 +6719,9 @@
     setNumber("HP1 - Water out temperature", Number(hp1.temperatureWaterOut ?? 0), "°C");
     setText("text_sensor", "HP1 - Working Mode Label", pOut1 > 50 ? "Heating" : "Standby");
     setText("text_sensor", "OpenQuatt Installation Topology", isDuo ? "duo" : "single");
+    setBinary("HP1 - Defrost", false);
+    if (isDuo) { setText("text_sensor", "HP2 - Working Mode Label", pOut2 > 50 ? "Heating" : "Standby"); setBinary("HP2 - Defrost", false); }
+    setText("text_sensor", "OpenQuatt Installation Topology", isDuo ? "duo" : "single");
 
     if (isDuo) {
       setNumber("HP2 - Heat Power", pOut2, "W");
