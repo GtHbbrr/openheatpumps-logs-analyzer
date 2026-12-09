@@ -6708,22 +6708,34 @@
     const tRoom = Number(therm.otFtRoomTemperature ?? 0);
     const tSet = Number(therm.otFtRoomSetpoint ?? 0);
     const flow = Number(qc.flowRateFiltered ?? 0);
+    const chEnabled = Boolean(therm.otFtChEnabled);
+
+    // Live Power House simulatie op basis van actuele binnen- en buitentemperatuur
+    const pHouse = Math.max(0, Math.round((tRoom - tOut) * 180));
+    const pReq = chEnabled ? Math.max(0, Math.round(pHouse + (tSet - tRoom) * 1200)) : 0;
+    const unitCap = Math.max(2500, Math.round(4200 + tOut * 110));
+    const hpCap = (isDuo ? 2 : 1) * unitCap;
+
+    // Schaal compressor-frequentie en ventilatorsnelheid mee met het live vermogen
+    const freq1 = pOut1 > 50 ? Math.min(90, Math.max(20, Math.round(20 + (pOut1 / unitCap) * 70))) : 0;
+    const fan1 = pOut1 > 50 ? Math.min(850, Math.max(350, Math.round(350 + (pOut1 / unitCap) * 500))) : 0;
+    const freq2 = pOut2 > 50 ? Math.min(90, Math.max(20, Math.round(20 + (pOut2 / unitCap) * 70))) : 0;
+    const fan2 = pOut2 > 50 ? Math.min(850, Math.max(350, Math.round(350 + (pOut2 / unitCap) * 500))) : 0;
 
     setText("text_sensor", "OpenQuatt Installation Topology", isDuo ? "duo" : "single");
     setText("text_sensor", "Control Mode (Label)", "CiC (Live)");
     setText("text_sensor", "Flow Mode", "CiC");
 
-    // Reset OpenQuatt Power House velden zodat er geen neppe demowaarden blijven staan
-    setNumber("Strategy requested power", totHeat, "W");
-    setNumber("Power House \u2013 P_house", 0, "W");
-    setNumber("Power House \u2013 P_req", 0, "W");
-    setNumber("HP capacity (W)", 0, "W");
+    setNumber("Strategy requested power", pReq, "W");
+    setNumber("Power House \u2013 P_house", pHouse, "W");
+    setNumber("Power House \u2013 P_req", pReq, "W");
+    setNumber("HP capacity (W)", hpCap, "W");
 
     setNumber("HP1 - Heat Power", pOut1, "W");
     setNumber("HP1 - Power Input", pIn1, "W");
     setNumber("HP1 - COP", cop1, "");
-    setNumber("HP1 - Compressor frequency", pOut1 > 50 ? 35 : 0, "Hz");
-    setNumber("HP1 - Fan speed", pOut1 > 50 ? 620 : 0, "rpm");
+    setNumber("HP1 - Compressor frequency", freq1, "Hz");
+    setNumber("HP1 - Fan speed", fan1, "rpm");
     setNumber("HP1 - Flow", isDuo ? Math.round(flow / 2) : flow, "L/h");
     setNumber("HP1 - Outside temperature", tOut, "°C");
     setNumber("HP1 - Water in temperature", Number(hp1.temperatureWaterIn ?? 0), "°C");
@@ -6736,8 +6748,8 @@
       setNumber("HP2 - Heat Power", pOut2, "W");
       setNumber("HP2 - Power Input", pIn2, "W");
       setNumber("HP2 - COP", cop2, "");
-      setNumber("HP2 - Compressor frequency", pOut2 > 50 ? 35 : 0, "Hz");
-      setNumber("HP2 - Fan speed", pOut2 > 50 ? 620 : 0, "rpm");
+      setNumber("HP2 - Compressor frequency", freq2, "Hz");
+      setNumber("HP2 - Fan speed", fan2, "rpm");
       setNumber("HP2 - Flow", Math.round(flow / 2), "L/h");
       setNumber("HP2 - Outside temperature", Number(hp2.temperatureOutside ?? tOut), "°C");
       setNumber("HP2 - Water in temperature", Number(hp2.temperatureWaterIn ?? 0), "°C");
@@ -6767,7 +6779,7 @@
     setNumber("CIC - Room temperature", tRoom, "°C");
     setNumber("CIC - Flowrate (filtered)", flow, "L/h");
     setBinary("CIC - JSON Feed OK", true);
-    setBinary("CIC - CH enabled", Boolean(therm.otFtChEnabled));
+    setBinary("CIC - CH enabled", chEnabled);
     setBinary("OTB - Flame On", Boolean(boiler.otFbFlameOn));
     setBinary("Boiler active", Boolean(boiler.otFbFlameOn));
 
