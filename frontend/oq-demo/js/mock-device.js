@@ -6682,6 +6682,11 @@
       setInstallationMode(isDuo ? "duo" : "single");
     }
 
+    const setAnyText = (name, val) => {
+      setText("text_sensor", name, val);
+      setSensorText(name, val);
+    };
+
     const hp1 = d.hp1 || {};
     const hp2 = d.hp2 || {};
     const qc = d.qc || {};
@@ -6707,42 +6712,34 @@
     const tSet = Number(therm.otFtRoomSetpoint ?? 0);
     const flow = Number(qc.flowRateFiltered ?? 0);
 
+    setAnyText("OpenQuatt Installation Topology", isDuo ? "duo" : "single");
+
     setNumber("HP1 - Heat Power", pOut1, "W");
     setNumber("HP1 - Power Input", pIn1, "W");
     setNumber("HP1 - COP", cop1, "");
-    setNumber("HP1 - Working Mode", pOut1 > 50 ? 2 : 0, "");
     setNumber("HP1 - Compressor frequency", pOut1 > 50 ? 35 : 0, "Hz");
-    setNumber("HP1 - Working Mode", pOut1 > 50 ? 2 : 0, "");
-    setNumber("HP1 - Compressor frequency", pOut1 > 50 ? 35 : 0, "Hz");
+    setNumber("HP1 - Fan speed", pOut1 > 50 ? 620 : 0, "rpm");
+    setNumber("HP1 - Flow", isDuo ? Math.round(flow / 2) : flow, "L/h");
     setNumber("HP1 - Outside temperature", tOut, "°C");
     setNumber("HP1 - Water in temperature", Number(hp1.temperatureWaterIn ?? 0), "°C");
     setNumber("HP1 - Water out temperature", Number(hp1.temperatureWaterOut ?? 0), "°C");
-    setText("text_sensor", "HP1 - Working Mode Label", pOut1 > 50 ? "Heating" : "Standby");
-    setNumber("HP1 - Flow", isDuo ? Math.round(flow / 2) : flow, "L/h");
-    setNumber("HP1 - Fan speed", pOut1 > 50 ? 620 : 0, "rpm");
-    setText("text_sensor", "HP1 - Active Failures List", "None");
-    if (isDuo) {
-      setNumber("HP2 - Flow", Math.round(flow / 2), "L/h");
-      setNumber("HP2 - Fan speed", pOut2 > 50 ? 620 : 0, "rpm");
-      setText("text_sensor", "HP2 - Active Failures List", "None");
-    }
-    setText("text_sensor", "OpenQuatt Installation Topology", isDuo ? "duo" : "single");
+    setAnyText("HP1 - Working Mode Label", pOut1 > 50 ? "Heating" : "Standby");
+    setAnyText("HP1 - Active Failures List", "None");
     setBinary("HP1 - Defrost", false);
-    setNumber("HP1 - Compressor frequency", pOut1 > 50 ? 35 : 0, "Hz");
-    if (isDuo) { setNumber("HP2 - Compressor frequency", pOut2 > 50 ? 35 : 0, "Hz"); }
-    if (isDuo) { setText("text_sensor", "HP2 - Working Mode Label", pOut2 > 50 ? "Heating" : "Standby"); setBinary("HP2 - Defrost", false); }
-    setText("text_sensor", "OpenQuatt Installation Topology", isDuo ? "duo" : "single");
 
     if (isDuo) {
       setNumber("HP2 - Heat Power", pOut2, "W");
       setNumber("HP2 - Power Input", pIn2, "W");
       setNumber("HP2 - COP", cop2, "");
-      setNumber("HP2 - Working Mode", pOut2 > 50 ? 2 : 0, "");
       setNumber("HP2 - Compressor frequency", pOut2 > 50 ? 35 : 0, "Hz");
+      setNumber("HP2 - Fan speed", pOut2 > 50 ? 620 : 0, "rpm");
+      setNumber("HP2 - Flow", Math.round(flow / 2), "L/h");
       setNumber("HP2 - Outside temperature", Number(hp2.temperatureOutside ?? tOut), "°C");
       setNumber("HP2 - Water in temperature", Number(hp2.temperatureWaterIn ?? 0), "°C");
       setNumber("HP2 - Water out temperature", Number(hp2.temperatureWaterOut ?? 0), "°C");
-      setText("text_sensor", "HP2 - Working Mode Label", pOut2 > 50 ? "Heating" : "Standby");
+      setAnyText("HP2 - Working Mode Label", pOut2 > 50 ? "Heating" : "Standby");
+      setAnyText("HP2 - Active Failures List", "None");
+      setBinary("HP2 - Defrost", false);
     }
 
     setNumber("Total Heat Power", totHeat, "W");
