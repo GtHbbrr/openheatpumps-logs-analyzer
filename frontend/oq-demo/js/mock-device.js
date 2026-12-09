@@ -6743,20 +6743,43 @@
     setText("text_sensor", "HP1 - Working Mode Label", pOut1 > 50 ? "Heating" : "Standby");
     setText("text_sensor", "HP1 - Active Failures List", "None");
     setBinary("HP1 - Defrost", false);
+    const tWaterOut1 = Number(hp1.temperatureWaterOut ?? tSupply);
+    setNumber("HP1 - Condenser pressure", lvl1 > 0 ? Number((14.5 + tWaterOut1 * 0.26).toFixed(1)) : 7.8, "bar");
+    setNumber("HP1 - Evaporator pressure", lvl1 > 0 ? Number(Math.max(4.5, 6.8 + tOut * 0.14).toFixed(1)) : 7.6, "bar");
+    setNumber("HP1 - Gas discharge temperature", lvl1 > 0 ? Number((tWaterOut1 + 26 + lvl1 * 0.8).toFixed(1)) : Number(tWaterOut1.toFixed(1)), "\u00B0C");
+    setNumber("HP1 - Gas return temperature", lvl1 > 0 ? Number((tOut - 1.5).toFixed(1)) : Number(tOut.toFixed(1)), "\u00B0C");
+    setNumber("HP1 - Evaporator coil temperature", lvl1 > 0 ? Number((tOut - 5.2).toFixed(1)) : Number(tOut.toFixed(1)), "\u00B0C");
+    setNumber("HP1 - Inner coil temperature", lvl1 > 0 ? Number((tOut - 2.1).toFixed(1)) : Number(tOut.toFixed(1)), "\u00B0C");
+    setNumber("HP1 - EEV steps", lvl1 > 0 ? Math.round(160 + (lvl1 / maxLvl) * 190) : 0, "p");
 
     if (isDuo) {
+      const tOut2 = Number(hp2.temperatureOutside ?? tOut);
+      const tWaterOut2 = Number(hp2.temperatureWaterOut ?? tSupply);
       setNumber("HP2 - Heat Power", pOut2, "W");
       setNumber("HP2 - Power Input", pIn2, "W");
       setNumber("HP2 - COP", cop2, "");
+      setNumber("HP2 compressor level", lvl2, "");
+      setNumber("HP2 requested control level", lvl2, "");
+      setNumber("HP2 applied control level", lvl2, "");
+      setNumber("HP2 table frequency", freq2, "Hz");
       setNumber("HP2 - Compressor frequency", freq2, "Hz");
+      setNumber("HP2 - Compressor frequency demand", freq2, "Hz");
       setNumber("HP2 - Fan speed", fan2, "rpm");
       setNumber("HP2 - Flow", Math.round(flow / 2), "L/h");
-      setNumber("HP2 - Outside temperature", Number(hp2.temperatureOutside ?? tOut), "°C");
+      setNumber("HP2 - Outside temperature", tOut2, "°C");
       setNumber("HP2 - Water in temperature", Number(hp2.temperatureWaterIn ?? 0), "°C");
-      setNumber("HP2 - Water out temperature", Number(hp2.temperatureWaterOut ?? 0), "°C");
+      setNumber("HP2 - Water out temperature", tWaterOut2, "°C");
       setText("text_sensor", "HP2 - Working Mode Label", pOut2 > 50 ? "Heating" : "Standby");
       setText("text_sensor", "HP2 - Active Failures List", "None");
       setBinary("HP2 - Defrost", false);
+      setNumber("HP2 - Condenser pressure", lvl2 > 0 ? Number((14.5 + tWaterOut2 * 0.26).toFixed(1)) : 7.8, "bar");
+      setNumber("HP2 - Evaporator pressure", lvl2 > 0 ? Number(Math.max(4.5, 6.8 + tOut2 * 0.14).toFixed(1)) : 7.6, "bar");
+      setNumber("HP2 - Gas discharge temperature", lvl2 > 0 ? Number((tWaterOut2 + 26 + lvl2 * 0.8).toFixed(1)) : Number(tWaterOut2.toFixed(1)), "\u00B0C");
+      setNumber("HP2 - Gas return temperature", lvl2 > 0 ? Number((tOut2 - 1.5).toFixed(1)) : Number(tOut2.toFixed(1)), "\u00B0C");
+      setNumber("HP2 - Evaporator coil temperature", lvl2 > 0 ? Number((tOut2 - 5.2).toFixed(1)) : Number(tOut2.toFixed(1)), "\u00B0C");
+      setNumber("HP2 - Inner coil temperature", lvl2 > 0 ? Number((tOut2 - 2.1).toFixed(1)) : Number(tOut2.toFixed(1)), "\u00B0C");
+      setNumber("HP2 - EEV steps", lvl2 > 0 ? Math.round(160 + (lvl2 / maxLvl) * 190) : 0, "p");
+    }
     }
 
     setNumber("Total Heat Power", totHeat, "W");
