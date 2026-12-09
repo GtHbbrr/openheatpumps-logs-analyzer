@@ -6726,6 +6726,7 @@
 
     setNumber("Total Heat Power", totHeat, "W");
     setNumber("Total Power Input", totIn, "W");
+    setNumber("Heating Power Input", totIn, "W");
     setNumber("Total COP", totCop, "");
     setNumber("Water Supply Temp (Selected)", tSupply, "°C");
     setNumber("Water Supply Temp", tSupply, "°C");
@@ -6761,4 +6762,5 @@
     }, 1600);
   }
 }());
+
 
