@@ -61,3 +61,12 @@ Verstuurd via `stuurNaarPrivateFeed(payload)` na elke `startanalyse`, `vervolgvr
 1. **Plan eerst, codeer daarna:** Geef bij grotere wijzigingen eerst een kort plan van aanpak in het Nederlands voordat je bestanden wijzigt.
 2. **Chirurgische wijzigingen:** Pas uitsluitend de bestanden en functies aan die direct nodig zijn voor de gevraagde taak. Herschrijf nooit volledige bestanden zonder noodzaak.
 3. **Bot-commits respecteren:** De GitHub Action `update-docs.yml` pusht dagelijks om `00:17 UTC` naar `main`. Gebruik lokaal altijd `git pull --rebase origin main` vóór een `git push`.
+
+## Aanvullingen Sideframe, Extensie (v0.2.7) & Analytics
+
+- **LocalStorage-sleutel zijpaneelbreedte:** `oq_sideframe_width_v1` bewaart de door de gebruiker versleepte breedte (in pixels, tussen `300px` en `window.innerWidth - 250px`) in zowel de Chrome-extensie (`content.js` / `oq-inject.js`) als `frontend/embed-poc.html`.
+- **Iframe-communicatie (`postMessage`):**
+  - `OQ_EMBED_READY`: Verzonden door `frontend/?embed=1` zodra de embed-interface geladen is.
+  - `OQ_REQUEST_LOG` (`{ type: 'OQ_REQUEST_LOG', minutes }`): Verzonden bij wisselen van het tijdsvenster in de embed-topbalk (`15`, `30`, `60`, `120`, `360` of `0` voor Alles).
+  - `OQ_LOGDATA` (`{ type: 'OQ_LOGDATA', logData, requestedMinutes }`): Beantwoordt bovenstaande aanvragen; `frontend/index.html` filtert de samples op basis van `uptimeMs` (of `interval_s`) en herstelt de `initial`-status vóór het inladen.
+- **Umami Event-tracking:** Alle custom events sturen standaard `{ modus, app_versie, ext_versie }` mee (`ext_v` wordt via queryparameter doorgegeven vanuit de extensie).
