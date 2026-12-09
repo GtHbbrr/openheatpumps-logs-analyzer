@@ -175,7 +175,7 @@
     window.addEventListener('message', (event) => {
       const msg = event.data;
       if (!msg || typeof msg !== 'object') return;
-      if (msg.type === 'OQ_EMBED_READY') {
+      if (msg.type === 'OQ_CLOSE_DRAWER') { drawer.classList.add('hidden'); resizer.classList.add('hidden'); toggleBtn.textContent = '✨ AI Hulp openen'; } else if (msg.type === 'OQ_EMBED_READY') {
         aiReady = true;
         sendLogToAi();
       } else if (msg.type === 'OQ_NAVIGATE' && typeof msg.href === 'string') {
@@ -189,4 +189,5 @@
   </script>
 </body>
 </html>
+
 

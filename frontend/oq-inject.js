@@ -48,10 +48,9 @@
 
   const baseUrl = ['https://', 'openheatpumps', '.nl'].join('');
   const aiFrame = document.createElement('iframe');
-  aiFrame.src = baseUrl + '/?embed=1&ext_v=0.2.7';
+  aiFrame.src = baseUrl + '/?embed=1&ext_v=0.2.8';
   aiFrame.style.cssText = 'width:100%;height:100%;border:0';
 
-  aside.appendChild(closeBtn);
   aside.appendChild(aiFrame);
   splitRoot.appendChild(oqFrame);
   splitRoot.appendChild(resizer);
@@ -104,12 +103,13 @@
         }
       } catch (_) {}
     };
-    if (e.data?.type === 'OQ_EMBED_READY') await fetchLog(15);
+    if (e.data?.type === 'OQ_CLOSE_DRAWER') { aside.style.display = 'none'; resizer.style.display = 'none'; } else if (e.data?.type === 'OQ_EMBED_READY') await fetchLog(15);
     else if (e.data?.type === 'OQ_REQUEST_LOG') await fetchLog(Number(e.data.minutes ?? 15));
     else if (e.data?.type === 'OQ_NAVIGATE' && e.data.href) {
       try { const u = new URL(e.data.href); oqFrame.contentWindow?.history.pushState({}, '', u.search); oqFrame.contentWindow?.dispatchEvent(new PopStateEvent('popstate')); } catch (_) {}
     }
   });
 })();
+
 
 
