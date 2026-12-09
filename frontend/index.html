@@ -2223,9 +2223,14 @@ document.addEventListener('click', (e) => {
                         const diagBtn = el('btn-diagnose');
                         el('chat-container')?.classList.remove('hidden');
                         const outBox = el('output-box');
-const isLeegOfPlaceholder = outBox && (outBox.innerHTML.trim() === '' || outBox.textContent.includes('De resultaten verschijnen hier')); if (isLeegOfPlaceholder && !document.getElementById('oq-cf-welcome')) {
+if (outBox && !document.getElementById('oq-cf-welcome')) {
   const isCicEmbed = new URLSearchParams(window.location.search).get('mode') === 'cic';
-  outBox.innerHTML = `<div id="oq-cf-welcome" class="flex flex-col items-center justify-center py-6 px-3 text-center space-y-3"><img src="./OpenRoosje.jfif" alt="OpenRoosje" class="w-20 h-20 rounded-full object-cover shadow-lg border-2 border-orange-500/60"><div><h2 class="text-base font-bold text-white">Hallo, ik ben OpenRoosje,</h2><p class="text-xs text-gray-400">Waarmee kan ik je vandaag helpen?</p></div><div id="oq-cf-cards" class="w-full max-w-xs space-y-2 text-left"></div></div>`;
+  if (outBox.textContent.includes('De resultaten verschijnen hier')) outBox.innerHTML = '';
+  const welcomeDiv = document.createElement('div');
+  welcomeDiv.id = 'oq-cf-welcome';
+  welcomeDiv.className = 'flex flex-col items-center justify-center py-5 px-3 text-center space-y-3 border-b border-gray-800/80 mb-3';
+  welcomeDiv.innerHTML = `<img src="./OpenRoosje.jfif" alt="OpenRoosje" class="w-20 h-20 rounded-full object-cover shadow-lg border-2 border-orange-500/60"><div><h2 class="text-base font-bold text-white">Hallo, ik ben OpenRoosje,</h2><p class="text-xs text-gray-400">Waarmee kan ik je vandaag helpen?</p></div><div id="oq-cf-cards" class="w-full max-w-xs space-y-2 text-left"></div>`;
+  outBox.prepend(welcomeDiv);
   const cards = document.getElementById('oq-cf-cards');
   const cardList = isCicEmbed ? [
     ['📊','Analyseer huidige werking','Check COP, flow en temperaturen','Analyseer mijn actuele Quatt (CiC) meetreeks op COP, aanvoer/retour en flow.'],
@@ -2242,17 +2247,13 @@ const isLeegOfPlaceholder = outBox && (outBox.innerHTML.trim() === '' || outBox.
     b.className = 'w-full flex items-center gap-3 px-3 py-2 rounded-xl bg-gray-900 hover:bg-gray-800 border border-gray-800 hover:border-orange-500 transition cursor-pointer'; b.setAttribute('data-oq-prompt', pr);
     b.innerHTML = `<span class="text-base">${ic}</span><span class="flex flex-col min-w-0 text-left"><span class="text-xs font-semibold text-gray-100">${t}</span><span class="text-[11px] text-gray-400 leading-snug">${s}</span></span>`;
     b.onclick = () => {
-      document.getElementById('oq-cf-welcome')?.remove();
-      const q = document.getElementById('chat-input') || document.querySelector('textarea, input[type=text]');
+            const q = document.getElementById('chat-input') || document.querySelector('textarea, input[type=text]');
       if (q) { q.value = pr; q.dispatchEvent(new Event('input', { bubbles: true })); }
       const sb = document.getElementById('btn-send');
       if (sb) sb.click();
     };
     cards.appendChild(b);
   });
-  (el('btn-send-chat') || el('btn-diagnose'))?.addEventListener('click', () => {
-    if (document.getElementById('oq-cf-welcome')) { document.getElementById('oq-cf-welcome').remove(); outBox.innerHTML = ''; }
-  }, { once: true });
 }
 if (false) {
                             const qBar = document.createElement('div');
@@ -2729,6 +2730,7 @@ if (false) {
     </script>
   </body>
 </html>
+
 
 
 
