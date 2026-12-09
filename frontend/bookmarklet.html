@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>OpenQuatt AI Zijpaneel - Testen op je eigen openquatt.local</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css">
+  <script defer src="https://aldisluitaf.nl" data-website-id="f27ff60f-04e7-4bfc-afb1-dfaa1fdb384a"></script>
 </head>
 <body class="bg-gray-900 text-white min-h-screen flex flex-col justify-between">
   <main class="max-w-2xl mx-auto px-6 py-12 space-y-8">
@@ -32,7 +33,7 @@
       <ol class="list-decimal list-inside space-y-2.5 text-gray-300">
         <li>Open in een nieuw tabblad <button type="button" onclick="navigator.clipboard.writeText('chrome://extensions');this.textContent='✅ chrome://extensions gekopieerd!';" class="text-blue-400 hover:text-blue-300 underline font-mono bg-gray-900 px-1.5 py-0.5 rounded cursor-pointer" title="Klik om te kopiëren">chrome://extensions</button> (of <button type="button" onclick="navigator.clipboard.writeText('edge://extensions');this.textContent='✅ edge://extensions gekopieerd!';" class="text-blue-400 hover:text-blue-300 underline font-mono bg-gray-900 px-1.5 py-0.5 rounded cursor-pointer" title="Klik om te kopiëren">edge://extensions</button>) en zet rechtsboven <strong>Ontwikkelaarsmodus</strong> (Developer mode) aan.</li>
         <li>Klik linksboven op <strong>Uitgepakte extensie laden</strong> (Load unpacked), klik één keer op de map <code class="text-orange-300 bg-gray-900 px-1.5 py-0.5 rounded">openquatt-ai-extension</code> zelf (dus niet in de map openen) en kies <strong>Map selecteren</strong>.</li>
-        <li>Open nu je eigen OpenQuatt pagina via <a href="http://openquatt.local" target="_blank" rel="noopener" class="text-blue-400 hover:text-blue-300 underline font-medium">http://openquatt.local</a> en klik rechtsonder op <strong>✨ AI Hulp</strong>!</li>
+        <li>Open nu je eigen OpenQuatt pagina via <a href="http://openquatt.local" target="_blank" rel="noopener" class="text-blue-400 hover:text-blue-300 underline font-medium">http://openquatt.local</a> en klik rechtsboven op <strong>✨ AI Hulp</strong>!</li>
       </ol>
     </div>
 
@@ -71,8 +72,36 @@
       }
     })();
   </script>
+  <script>
+    (function () {
+      const trackBm = (eventName, props = {}) => {
+        const payload = Object.assign({ pagina: 'bookmarklet_installatie', ext_versie: '0.2.11' }, props);
+        const send = () => {
+          if (window.umami && typeof window.umami.track === 'function') {
+            window.umami.track(eventName, payload);
+          }
+        };
+        if (window.umami && typeof window.umami.track === 'function') send();
+        else window.addEventListener('load', () => setTimeout(send, 800), { once: true });
+      };
+
+      window.addEventListener('DOMContentLoaded', () => {
+        trackBm('open_installatiepagina');
+        document.querySelectorAll('a[href*=".zip"]').forEach(a => {
+          a.addEventListener('click', () => trackBm('klik_download_extensie'));
+        });
+        document.querySelectorAll('a[href*="ai-demo"], a[href*="embed-poc"], #bm-demo-link').forEach(a => {
+          a.addEventListener('click', () => trackBm('klik_open_demo_vanaf_installatie'));
+        });
+        document.querySelectorAll('a[href*="openquatt.local"]').forEach(a => {
+          a.addEventListener('click', () => trackBm('klik_openquatt_local_link'));
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
+
 
 
 
