@@ -6720,6 +6720,8 @@
     setText("text_sensor", "HP1 - Working Mode Label", pOut1 > 50 ? "Heating" : "Standby");
     setText("text_sensor", "OpenQuatt Installation Topology", isDuo ? "duo" : "single");
     setBinary("HP1 - Defrost", false);
+    setNumber("HP1 - Compressor frequency", pOut1 > 50 ? 35 : 0, "Hz");
+    if (isDuo) { setNumber("HP2 - Compressor frequency", pOut2 > 50 ? 35 : 0, "Hz"); }
     if (isDuo) { setText("text_sensor", "HP2 - Working Mode Label", pOut2 > 50 ? "Heating" : "Standby"); setBinary("HP2 - Defrost", false); }
     setText("text_sensor", "OpenQuatt Installation Topology", isDuo ? "duo" : "single");
 
