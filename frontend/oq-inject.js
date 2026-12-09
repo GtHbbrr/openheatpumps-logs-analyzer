@@ -48,7 +48,7 @@
 
   const baseUrl = ['https://', 'openheatpumps', '.nl'].join('');
   const aiFrame = document.createElement('iframe');
-  aiFrame.src = baseUrl + '/?embed=1&ext_v=0.2.6';
+  aiFrame.src = baseUrl + '/?embed=1&ext_v=0.2.7';
   aiFrame.style.cssText = 'width:100%;height:100%;border:0';
 
   aside.appendChild(closeBtn);
@@ -94,35 +94,22 @@
   });
 
   window.addEventListener('message', async (e) => {
-    const fetchAndSendLog = async (mins = 15) => {
+    const fetchLog = async (mins = 15) => {
       try {
-        const url = mins > 0
-          ? `/openquatt/debug-recording/download?last_minutes=${mins}`
-          : '/openquatt/debug-recording/download';
+        const url = mins > 0 ? `/openquatt/debug-recording/download?last_minutes=${mins}` : '/openquatt/debug-recording/download';
         const res = await fetch(url);
         if (res.ok) {
           const logData = await res.json();
           aiFrame.contentWindow.postMessage({ type: 'OQ_LOGDATA', logData, requestedMinutes: mins }, baseUrl);
-          return;
         }
       } catch (_) {}
-      console.warn('Kon live logdata niet automatisch ophalen van openquatt.local.');
     };
-
-    if (e.data?.type === 'OQ_EMBED_READY') {
-      await fetchAndSendLog(15);
-    } else if (e.data?.type === 'OQ_REQUEST_LOG') {
-      await fetchAndSendLog(Number(e.data.minutes ?? 15));
-    } else if (e.data?.type === 'OQ_NAVIGATE' && e.data.href) {
-      try {
-        const u = new URL(e.data.href);
-        const win = oqFrame.contentWindow;
-        if (win) {
-          win.history.pushState({}, '', u.search);
-          win.dispatchEvent(new PopStateEvent('popstate'));
-        }
-      } catch (_) {}
+    if (e.data?.type === 'OQ_EMBED_READY') await fetchLog(15);
+    else if (e.data?.type === 'OQ_REQUEST_LOG') await fetchLog(Number(e.data.minutes ?? 15));
+    else if (e.data?.type === 'OQ_NAVIGATE' && e.data.href) {
+      try { const u = new URL(e.data.href); oqFrame.contentWindow?.history.pushState({}, '', u.search); oqFrame.contentWindow?.dispatchEvent(new PopStateEvent('popstate')); } catch (_) {}
     }
   });
 })();
+
 
