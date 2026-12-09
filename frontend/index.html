@@ -2130,7 +2130,7 @@ function parseMarkdown(tekst) {
             document.body.insertBefore(bar, document.body.firstChild);
             const verBar = document.createElement('div');
             verBar.id = 'oq-embed-version-bar';
-            verBar.className = 'flex-shrink-0 w-full bg-gray-950/90 border-b border-gray-900 px-3 py-1 text-[10px] leading-none text-gray-500 flex justify-between items-center select-none';
+            verBar.className = 'flex-shrink-0 w-full bg-gray-950 border-b border-gray-900 text-gray-500 flex justify-between items-center select-none'; verBar.style.cssText = 'font-size: 10px; line-height: 1.2; padding: 3px 12px;';
             const extV = new URLSearchParams(window.location.search).get('ext_v');
             const appV = (document.body.innerText.match(/v\d+\.\d+\.\d+/) || ['v0.25.0'])[0];
             verBar.innerHTML = `<span>OpenHeatPumps Logs Analyzer ${appV}</span><span>${extV ? 'Browser extensie v' + extV : 'Web / Bookmarklet'}</span>`;
@@ -2684,6 +2684,7 @@ if (false) {
     </script>
   </body>
 </html>
+
 
 
 
