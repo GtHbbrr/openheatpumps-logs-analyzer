@@ -6719,8 +6719,9 @@
     // Schaal compressor-frequentie en ventilatorsnelheid mee met het live vermogen
     const v1Table = ODU_RUNTIME_FREQUENCY_TABLE_V1.heating;
     const maxV1 = v1Table.length - 1;
-    const lvl1 = pOut1 > 50 ? Math.min(maxV1, Math.max(1, Math.round((pOut1 / unitCap) * maxV1))) : 0;
-    const lvl2 = pOut2 > 50 ? Math.min(maxV1, Math.max(1, Math.round((pOut2 / unitCap) * maxV1))) : 0;
+    const baseMinW = 1400;
+    const lvl1 = pOut1 > 50 ? Math.min(maxV1, Math.max(1, Math.round(1 + Math.max(0, pOut1 - baseMinW) / Math.max(1000, unitCap - baseMinW) * (maxV1 - 1)))) : 0;
+    const lvl2 = pOut2 > 50 ? Math.min(maxV1, Math.max(1, Math.round(1 + Math.max(0, pOut2 - baseMinW) / Math.max(1000, unitCap - baseMinW) * (maxV1 - 1)))) : 0;
     const freq1 = v1Table[lvl1] || 0;
     const fan1 = pOut1 > 50 ? Math.min(850, Math.max(350, Math.round(350 + (pOut1 / unitCap) * 500))) : 0;
     const freq2 = v1Table[lvl2] || 0;
@@ -6805,4 +6806,5 @@
     }, 1600);
   }
 }());
+
 

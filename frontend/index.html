@@ -2230,9 +2230,10 @@ if (outBox && !document.getElementById('oq-cf-welcome')) {
     b.innerHTML = `<span class="text-base">${ic}</span><span class="flex flex-col min-w-0 text-left"><span class="text-xs font-semibold text-gray-100">${t}</span><span class="text-[11px] text-gray-400 leading-snug">${s}</span></span>`;
     b.onclick = () => {
       document.getElementById('oq-cf-welcome')?.remove();
-      outBox.innerHTML = '';
-      const q = document.querySelector('#chat-container textarea, #chat-container input[type=text]'); if (q) { q.value = pr; q.dispatchEvent(new Event('input', { bubbles: true })); }
-      const sb = Array.from(document.querySelectorAll('#chat-container button')).find(x => x.textContent.includes('Verstuur')); if (sb) sb.click(); else if (q) q.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 13, bubbles: true }));
+      const q = document.getElementById('chat-input') || document.querySelector('textarea, input[type=text]');
+      if (q) { q.value = pr; q.dispatchEvent(new Event('input', { bubbles: true })); }
+      const sb = document.getElementById('btn-send');
+      if (sb) sb.click();
     };
     cards.appendChild(b);
   });
@@ -2715,6 +2716,7 @@ if (false) {
     </script>
   </body>
 </html>
+
 
 
 
