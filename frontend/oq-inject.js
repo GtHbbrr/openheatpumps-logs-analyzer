@@ -3,16 +3,24 @@
   if (existing) {
     const hidden = existing.style.display === 'none';
     existing.style.display = hidden ? 'block' : 'none';
-    document.body.style.marginRight = hidden ? '440px' : '0';
+    document.body.style.marginRight = hidden ? existing.style.width : '0';
     return;
   }
 
+  let drawerWidth = 440;
   document.body.style.transition = 'margin-right 0.2s ease';
-  document.body.style.marginRight = '440px';
+  document.body.style.marginRight = drawerWidth + 'px';
 
   const aside = document.createElement('aside');
   aside.id = 'oq-ai-drawer';
-  aside.style.cssText = 'position:fixed;top:0;right:0;width:440px;max-width:100vw;height:100vh;z-index:99999;border-left:1px solid #1f2937;background:#030712;box-shadow:-8px 0 24px rgba(0,0,0,.45)';
+  aside.style.cssText = `position:fixed;top:0;right:0;width:${drawerWidth}px;max-width:100vw;height:100vh;z-index:99999;border-left:1px solid #1f2937;background:#030712;box-shadow:-8px 0 24px rgba(0,0,0,.45)`;
+
+  let isResizing = false;
+  const resizer = document.createElement('div');
+  resizer.title = 'Sleep om breedte aan te passen';
+  resizer.style.cssText = 'position:absolute;top:0;left:-3px;width:6px;height:100%;cursor:ew-resize;z-index:100001;background:transparent;transition:background 0.15s';
+  resizer.onmouseenter = () => { resizer.style.background = '#f97316'; };
+  resizer.onmouseleave = () => { if (!isResizing) resizer.style.background = 'transparent'; };
 
   const closeBtn = document.createElement('button');
   closeBtn.textContent = '✕';
@@ -28,9 +36,40 @@
   iframe.src = baseUrl + '/?embed=1';
   iframe.style.cssText = 'width:100%;height:100%;border:0';
 
+  aside.appendChild(resizer);
   aside.appendChild(closeBtn);
   aside.appendChild(iframe);
   document.body.appendChild(aside);
+
+  resizer.addEventListener('mousedown', (e) => {
+    e.preventDefault();
+    isResizing = true;
+    resizer.style.background = '#f97316';
+    document.body.style.cursor = 'ew-resize';
+    document.body.style.transition = 'none';
+    document.body.style.userSelect = 'none';
+    iframe.style.pointerEvents = 'none';
+  });
+
+  window.addEventListener('mousemove', (e) => {
+    if (!isResizing) return;
+    const newWidth = window.innerWidth - e.clientX;
+    if (newWidth >= 300 && newWidth <= window.innerWidth - 250) {
+      drawerWidth = newWidth;
+      aside.style.width = drawerWidth + 'px';
+      document.body.style.marginRight = drawerWidth + 'px';
+    }
+  });
+
+  window.addEventListener('mouseup', () => {
+    if (!isResizing) return;
+    isResizing = false;
+    resizer.style.background = 'transparent';
+    document.body.style.cursor = '';
+    document.body.style.transition = 'margin-right 0.2s ease';
+    document.body.style.userSelect = '';
+    iframe.style.pointerEvents = 'auto';
+  });
 
   window.addEventListener('message', async (e) => {
     if (e.data?.type === 'OQ_EMBED_READY') {
