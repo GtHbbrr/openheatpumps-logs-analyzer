@@ -303,7 +303,7 @@ STRIKTE SYSTEEM- EN HARDWARECONTEXT (QUATT CiC):
   - hp1 / hp2: power (thermisch afgegeven vermogen in W), powerInput (elektrisch opgenomen vermogen in W; COP = power / powerInput), temperatureOutside, temperatureWaterIn (retour), temperatureWaterOut (aanvoer), getMainWorkingMode, limitedByCop, silentModeStatus. (Als hp2 null is, betreft het een Quatt Single).
   - qc & flowMeter: flowRateFiltered (debiet in l/u), waterSupplyTemperature (aanvoertemperatuur na eventuele ketel), supervisoryControlMode, installationElectricalPower.
   - boiler: otFbFlameOn (cv-brander aan/uit), otFbWaterPressure (waterdruk in bar), otFbSupplyInletTemperature, otFbDhwActive (tapwater).
-  - thermostat: otFtRoomTemperature, otFtRoomSetpoint, otFtControlSetpoint (gevraagde aanvoertemperatuur), otFtChEnabled. Let op: bij Aan/Uit-thermostaten of sommige OpenTherm-regelaars staat otFtRoomSetpoint vast op 10.0 of 0.0; interpreteer een waarde <= 12 °C wanneer otFtChEnabled actief is NOOIT als dat de gebruiker zijn thermostaat op 10 °C heeft gezet.
+  - thermostat: otFtRoomTemperature (kamertemperatuur), otFtRoomSetpoint (ingesteld kamer-setpoint), otFtControlSetpoint (gevraagde aanvoertemperatuur), otFtChEnabled. Lees otFtRoomSetpoint altijd exact uit de meegezonden samples.
 * VERBOD OP SPECULATIE OVER OIL RETURN / DEFROST: De CiC JSON-feed stuurt geen statussen voor ontdooien (defrost) of olieretour (oil return) mee. Voer oil return of defrost daarom NOOIT aan als verklaring of dooddoener voor uitschakelen, pendelen of vermogensterugval, en beweer nooit dat dit in de documentatie staat.
 * INSTELLINGEN IN DE STANDAARD QUATT APP: Verwijs NOOIT naar OpenQuatt-menu's of openquatt.local. Geef praktische adviezen voor de standaard Quatt app (zoals Eco/Comfort-profiel, stille modus en kamerthermostaat/waterzijdig inregelen). Belangrijk: de stooklijn kan een gebruiker NIET zelf aanpassen in de Quatt app, maar alleen laten wijzigen via een verzoek aan Quatt Support in de app — vermeld dat er altijd duidelijk bij als een stooklijn-aanpassing zinvol is.
 
@@ -647,6 +647,7 @@ STRIKTE GEBRUIKERSCONTEXT:
 };
 
 export { backend_index_default as default };
+
 
 
 
