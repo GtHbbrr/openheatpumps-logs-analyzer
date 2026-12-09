@@ -1,66 +1,80 @@
 ﻿(() => {
-  const applyLayoutWidth = (widthPx) => {
-    const contentWidth = widthPx > 0 ? `calc(100vw - ${widthPx}px)` : '';
-    document.documentElement.style.width = contentWidth;
-    document.documentElement.style.overflowX = widthPx > 0 ? 'hidden' : '';
-    document.body.style.width = contentWidth;
-    document.body.style.maxWidth = contentWidth;
-    document.body.style.marginRight = widthPx > 0 ? `${widthPx}px` : '0';
-  };
+  // Voorkom dubbele uitvoering binnen het linker OpenQuatt-iframe zelf
+  if (window.self !== window.top && window.name === 'oq-main-split-frame') return;
 
-  const existing = document.getElementById('oq-ai-drawer');
+  const existing = document.getElementById('oq-split-root');
   if (existing) {
-    const hidden = existing.style.display === 'none';
-    existing.style.display = hidden ? 'block' : 'none';
-    const currentW = parseInt(existing.style.width, 10) || 440;
-    applyLayoutWidth(hidden ? currentW : 0);
+    const drawer = document.getElementById('oq-ai-drawer');
+    const resizer = document.getElementById('oq-drawer-resizer');
+    const hidden = drawer.style.display === 'none';
+    drawer.style.display = hidden ? 'block' : 'none';
+    resizer.style.display = hidden ? 'block' : 'none';
     return;
   }
 
   let drawerWidth = 440;
-  document.documentElement.style.transition = 'width 0.2s ease';
-  document.body.style.transition = 'width 0.2s ease, margin-right 0.2s ease';
-  applyLayoutWidth(drawerWidth);
+  const currentUrl = window.location.href;
 
-  const aside = document.createElement('aside');
-  aside.id = 'oq-ai-drawer';
-  aside.style.cssText = `position:fixed;top:0;right:0;width:${drawerWidth}px;max-width:100vw;height:100vh;z-index:99999;border-left:1px solid #1f2937;background:#030712;box-shadow:-8px 0 24px rgba(0,0,0,.45)`;
+  // Maak een schone split-screen container over het volledige scherm
+  const splitRoot = document.createElement('div');
+  splitRoot.id = 'oq-split-root';
+  splitRoot.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;display:flex;overflow:hidden;z-index:999999;background:#030712';
 
+  // Links: de echte openquatt.local pagina in een meeschalend iframe
+  const oqFrame = document.createElement('iframe');
+  oqFrame.name = 'oq-main-split-frame';
+  oqFrame.src = currentUrl;
+  oqFrame.style.cssText = 'flex:1;min-width:0;height:100%;border:0;background:#ffffff';
+
+  // Midden: de versleepbare scheidingslijn
   let isResizing = false;
   const resizer = document.createElement('div');
+  resizer.id = 'oq-drawer-resizer';
   resizer.title = 'Sleep om breedte aan te passen';
-  resizer.style.cssText = 'position:absolute;top:0;left:-3px;width:6px;height:100%;cursor:ew-resize;z-index:100001;background:transparent;transition:background 0.15s';
+  resizer.style.cssText = 'width:6px;height:100%;cursor:ew-resize;background:#1f2937;flex-shrink:0;transition:background 0.15s;position:relative;z-index:1000001';
   resizer.onmouseenter = () => { resizer.style.background = '#f97316'; };
-  resizer.onmouseleave = () => { if (!isResizing) resizer.style.background = 'transparent'; };
+  resizer.onmouseleave = () => { if (!isResizing) resizer.style.background = '#1f2937'; };
+
+  // Rechts: het OpenHeatPumps AI zijpaneel
+  const aside = document.createElement('aside');
+  aside.id = 'oq-ai-drawer';
+  aside.style.cssText = `width:${drawerWidth}px;max-width:100vw;height:100%;flex-shrink:0;background:#030712;position:relative`;
 
   const closeBtn = document.createElement('button');
   closeBtn.textContent = '✕';
   closeBtn.title = 'Sluit AI zijpaneel';
-  closeBtn.style.cssText = 'position:absolute;top:6px;right:10px;z-index:100000;background:#1f2937;color:#d1d5db;border:1px solid #374151;border-radius:4px;padding:2px 7px;font-size:12px;cursor:pointer';
+  closeBtn.style.cssText = 'position:absolute;top:6px;right:10px;z-index:1000002;background:#1f2937;color:#d1d5db;border:1px solid #374151;border-radius:4px;padding:2px 7px;font-size:12px;cursor:pointer';
   closeBtn.onclick = () => {
     aside.style.display = 'none';
-    applyLayoutWidth(0);
+    resizer.style.display = 'none';
   };
 
   const baseUrl = ['https://', 'openheatpumps', '.nl'].join('');
-  const iframe = document.createElement('iframe');
-  iframe.src = baseUrl + '/?embed=1';
-  iframe.style.cssText = 'width:100%;height:100%;border:0';
+  const aiFrame = document.createElement('iframe');
+  aiFrame.src = baseUrl + '/?embed=1';
+  aiFrame.style.cssText = 'width:100%;height:100%;border:0';
 
-  aside.appendChild(resizer);
   aside.appendChild(closeBtn);
-  aside.appendChild(iframe);
-  document.body.appendChild(aside);
+  aside.appendChild(aiFrame);
+  splitRoot.appendChild(oqFrame);
+  splitRoot.appendChild(resizer);
+  splitRoot.appendChild(aside);
 
+  document.documentElement.style.overflow = 'hidden';
+  document.body.innerHTML = '';
+  document.body.style.margin = '0';
+  document.body.style.overflow = 'hidden';
+  document.body.appendChild(splitRoot);
+
+  // Sleep-functionaliteit
   resizer.addEventListener('mousedown', (e) => {
     e.preventDefault();
     isResizing = true;
     resizer.style.background = '#f97316';
     document.body.style.cursor = 'ew-resize';
-    document.documentElement.style.transition = 'none';
-    document.body.style.transition = 'none';
     document.body.style.userSelect = 'none';
-    iframe.style.pointerEvents = 'none';
+    oqFrame.style.pointerEvents = 'none';
+    aiFrame.style.pointerEvents = 'none';
   });
 
   window.addEventListener('mousemove', (e) => {
@@ -69,36 +83,40 @@
     if (newWidth >= 300 && newWidth <= window.innerWidth - 250) {
       drawerWidth = newWidth;
       aside.style.width = drawerWidth + 'px';
-      applyLayoutWidth(drawerWidth);
     }
   });
 
   window.addEventListener('mouseup', () => {
     if (!isResizing) return;
     isResizing = false;
-    resizer.style.background = 'transparent';
+    resizer.style.background = '#1f2937';
     document.body.style.cursor = '';
-    document.documentElement.style.transition = 'width 0.2s ease';
-    document.body.style.transition = 'width 0.2s ease, margin-right 0.2s ease';
     document.body.style.userSelect = '';
-    iframe.style.pointerEvents = 'auto';
+    oqFrame.style.pointerEvents = 'auto';
+    aiFrame.style.pointerEvents = 'auto';
   });
 
+  // Communicatie tussen OpenQuatt en AI zijpaneel
   window.addEventListener('message', async (e) => {
     if (e.data?.type === 'OQ_EMBED_READY') {
       try {
         const res = await fetch('/openquatt/debug-recording/download?last_minutes=15');
         if (res.ok) {
           const logData = await res.json();
-          iframe.contentWindow.postMessage({ type: 'OQ_LOGDATA', logData }, baseUrl);
+          aiFrame.contentWindow.postMessage({ type: 'OQ_LOGDATA', logData }, baseUrl);
           return;
         }
       } catch (_) {}
       console.warn('Kon live logdata niet automatisch ophalen van openquatt.local.');
     } else if (e.data?.type === 'OQ_NAVIGATE' && e.data.href) {
-      const u = new URL(e.data.href);
-      history.pushState({}, '', u.search);
-      window.dispatchEvent(new PopStateEvent('popstate'));
+      try {
+        const u = new URL(e.data.href);
+        const win = oqFrame.contentWindow;
+        if (win) {
+          win.history.pushState({}, '', u.search);
+          win.dispatchEvent(new PopStateEvent('popstate'));
+        }
+      } catch (_) {}
     }
   });
 })();
