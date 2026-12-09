@@ -6715,13 +6715,13 @@
     const unitCap = Math.max(2500, Math.round(4200 + tOut * 110));
     const hpCap = (isDuo ? 2 : 1) * unitCap;
 
-    const v1Table = Array.of(0, 30, 39, 49, 55, 61, 67, 73, 80, 86, 92);
+    const v1Table = Array.of(0, 30, 39, 49, 55, 61, 67, 73, 80, 86, 92); const maxV1 = v1Table.length - 1; const baseMinW = 2000; const lvl1 = pOut1 > 50 ? Math.min(maxV1, Math.max(1, Math.round(1 + Math.max(0, pOut1 - baseMinW) / Math.max(1000, unitCap - baseMinW) * (maxV1 - 1)))) : 0; const freq1 = v1Table[lvl1] || 0;
     const maxV1 = v1Table.length - 1;
     const baseMinW = 1400;
     const lvl1 = pOut1 > 50 ? Math.min(maxV1, Math.max(1, Math.round(1 + Math.max(0, pOut1 - baseMinW) / Math.max(1000, unitCap - baseMinW) * (maxV1 - 1)))) : 0;
     const lvl2 = pOut2 > 50 ? Math.min(maxV1, Math.max(1, Math.round(1 + Math.max(0, pOut2 - baseMinW) / Math.max(1000, unitCap - baseMinW) * (maxV1 - 1)))) : 0;
     const freq1 = v1Table[lvl1] || 0;
-    const freq2 = v1Table[lvl2] || 0;
+    const lvl2 = pOut2 > 50 ? Math.min(maxV1, Math.max(1, Math.round(1 + Math.max(0, pOut2 - baseMinW) / Math.max(1000, unitCap - baseMinW) * (maxV1 - 1)))) : 0; const freq2 = v1Table[lvl2] || 0;
     const fan1 = lvl1 > 0 ? Math.min(850, Math.max(350, Math.round(350 + (lvl1 / maxV1) * 500))) : 0;
     const fan2 = lvl2 > 0 ? Math.min(850, Math.max(350, Math.round(350 + (lvl2 / maxV1) * 500))) : 0;
 

@@ -169,7 +169,7 @@
           if (sampleBuffer.length > MAX_SAMPLES) sampleBuffer.shift();
 
           const minsRecorded = Math.max(1, Math.round((sampleBuffer.length * 10) / 60));
-          statusBadge.textContent = `🟢 Live Quatt CiC (${msg.ip}) • ${sampleBuffer.length} metingen (${minsRecorded} min)`;
+          rescanBtn.classList.add('hidden'); statusBadge.textContent = `🟢 Live Quatt CiC (${msg.ip}) • ${sampleBuffer.length} metingen (${minsRecorded} min)`;
           statusBadge.className = 'badge-ok';
 
           if (dashFrame.contentWindow) {
@@ -192,6 +192,7 @@
   </script>
 </body>
 </html>
+
 
 
 
