@@ -1380,7 +1380,7 @@ function parseMarkdown(tekst) {
                                 usedModelBadge.innerHTML = `Ai model: ${d.model.toUpperCase()} (FREE ROTATION)`;
                             }
 
-                            el('btn-diagnose').textContent = "Start AI Systeem Analyse";
+                            if (window.oqTrackUmami) { const isErr = d?.status === "error" || d?.model === "Crash-pijp"; window.oqTrackUmami(isErr ? "ai_call_mislukt" : "ai_call_gelukt", { type_vraag: "startanalyse", model: String(d?.model || "onbekend") }); } el('btn-diagnose').textContent = "Start AI Systeem Analyse";
                             el('btn-diagnose').classList.remove('bg-red-600', 'hover:bg-red-600');
                             el('btn-diagnose').classList.add('bg-green-600', 'hover:bg-green-600');
                             el('btn-diagnose').disabled = false;
@@ -1395,7 +1395,7 @@ function parseMarkdown(tekst) {
             } catch (err) { 
                 outputBox.innerHTML = `❌ <span class="text-red-400 font-bold">Verbindingsfout opgetreden</span><br><br>` +
                                       `<span class="text-red-400 font-bold">🚨 VERBINDINGSFOUT: ${err.message}</span>`;
-                el('btn-diagnose').textContent = "🔁 Systeemanalyse Opnieuw Starten";
+                if (window.oqTrackUmami) { window.oqTrackUmami("ai_call_mislukt", { type_vraag: "startanalyse", reden: String(err?.message || "Fout").slice(0, 80) }); } el('btn-diagnose').textContent = "🔁 Systeemanalyse Opnieuw Starten";
                 el('btn-diagnose').classList.remove('bg-green-600', 'hover:bg-green-600');
                 el('btn-diagnose').classList.add('bg-red-600', 'hover:bg-red-600');
                 el('btn-diagnose').disabled = false;
@@ -1532,7 +1532,7 @@ function parseMarkdown(tekst) {
                             el('btn-send').classList.add('bg-orange-600', 'hover:bg-orange-700');
 
                             el('btn-share')?.classList.remove('hidden');                            
-                            succesvolAfgerond = true;
+                            if (window.oqTrackUmami) { const isErr = d?.status === "error" || d?.model === "Crash-pijp"; window.oqTrackUmami(isErr ? "ai_call_mislukt" : "ai_call_gelukt", { type_vraag: "vervolgvraag", model: String(d?.model || "onbekend") }); } succesvolAfgerond = true;
                             break;
                         }
                     }
@@ -1547,7 +1547,7 @@ function parseMarkdown(tekst) {
                 if (statusRegel) statusRegel.remove();
                 
                 outputBox.innerHTML += `<br><div class="error-msg text-red-400 font-bold"><br>🚨 VERBINDINGSFOUT: ${err.message}</div>`;
-                el('btn-send').textContent = "🔁 Opnieuw Proberen";
+                if (window.oqTrackUmami) { window.oqTrackUmami("ai_call_mislukt", { type_vraag: "vervolgvraag", reden: String(err?.message || "Fout").slice(0, 80) }); } el('btn-send').textContent = "🔁 Opnieuw Proberen";
                 el('btn-send').classList.remove('bg-orange-600', 'hover:bg-orange-700');
                 el('btn-send').classList.add('bg-red-600', 'hover:bg-red-700');
             }
@@ -2633,6 +2633,14 @@ if (false) {
         const isSideframe = params.get('embed') === '1';
         const modus = isSideframe ? 'sideframe' : 'hoofdpagina';
         const extVersie = params.get('ext_v') || (isSideframe ? 'bookmarklet_of_demo' : 'geen');
+        const refUrl = (document.referrer || (window.location.ancestorOrigins && window.location.ancestorOrigins[0]) || '').toLowerCase();
+        const embedOmgeving = !isSideframe
+          ? 'hoofdsite'
+          : (refUrl.includes('embed-poc') || refUrl.includes('ai-demo.'))
+            ? 'demo_omgeving'
+            : (refUrl.includes('openquatt.local') || /^https?:\/\/(192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(refUrl) || params.has('ext_v'))
+              ? 'openquatt_local'
+              : 'overig_embed';
 
         function getAppVersie() {
           const badge = Array.from(document.querySelectorAll('span')).find(el =>
@@ -2642,15 +2650,15 @@ if (false) {
             const match = badge.textContent.match(/v\d+\.\d+\.\d+/);
             if (match) return match[0];
           }
-          return 'onbekend';
+          return 'v0.26.0';
         }
 
-        function trackFeature(eventName, extraProps = {}) {
+        window.oqTrackUmami = function (eventName, extraProps = {}) {
           const payload = Object.assign({
             modus: modus,
+            embed_omgeving: embedOmgeving,
             app_versie: getAppVersie(),
-            ext_versie: extVersie,
-            embed_omgeving: embedOmgeving
+            ext_versie: extVersie
           }, extraProps);
 
           const send = () => {
@@ -2658,91 +2666,36 @@ if (false) {
               window.umami.track(eventName, payload);
             }
           };
-          if (window.umami) {
+          if (window.umami && typeof window.umami.track === 'function') {
             send();
           } else {
             window.addEventListener('load', () => setTimeout(send, 800), { once: true });
-          }
-        }
-
-        // 2a. Meet automatisch of AI-aanroepen lukken of mislukken (bijv. 429/503 op Gemini free tier)
-        const origFetch = window.fetch.bind(window);
-        window.fetch = async function (...args) {
-          const reqUrl = typeof args[0] === 'string' ? args[0] : (args[0]?.url || '');
-          const isAiCall = reqUrl.includes('/analyze') || reqUrl.includes('/chat') || reqUrl.includes('/diagnose') || reqUrl.includes('workers.dev') || reqUrl.includes('openheatpumps.nl/api');
-          if (!isAiCall) return origFetch(...args);
-
-          const t0 = performance.now();
-          try {
-            const response = await origFetch(...args);
-            const duurSec = Math.round((performance.now() - t0) / 100) / 10;
-            const clone = response.clone();
-            clone.json().then((data) => {
-              if (response.ok && data && !data.error) {
-                trackFeature('ai_call_gelukt', {
-                  http_status: response.status,
-                  model: data.model || data.usedModel || 'onbekend',
-                  duur_sec: duurSec
-                });
-              } else {
-                trackFeature('ai_call_mislukt', {
-                  http_status: response.status,
-                  reden: String(data?.error || response.statusText || 'Fout antwoord').slice(0, 80),
-                  duur_sec: duurSec
-                });
-              }
-            }).catch(() => {
-              trackFeature(response.ok ? 'ai_call_gelukt' : 'ai_call_mislukt', {
-                http_status: response.status,
-                duur_sec: duurSec
-              });
-            });
-            return response;
-          } catch (err) {
-            const duurSec = Math.round((performance.now() - t0) / 100) / 10;
-            trackFeature('ai_call_mislukt', {
-              http_status: 0,
-              reden: String(err?.message || 'Netwerkfout').slice(0, 80),
-              duur_sec: duurSec
-            });
-            throw err;
           }
         };
 
         window.addEventListener('message', (e) => {
           if (e.data && e.data.type === 'OQ_LOGDATA') {
-            trackFeature('log_koppelen_live_embed');
+            window.oqTrackUmami('log_koppelen_live_embed');
           }
         });
 
         window.addEventListener('DOMContentLoaded', () => {
-          trackFeature(isSideframe ? 'open_sideframe' : 'open_hoofdpagina');
-
-          const bindClick = (selector, eventName, props = {}) => {
-            document.querySelectorAll(selector).forEach((el) => {
-              el.addEventListener('click', () => trackFeature(eventName, props));
-            });
-          };
-
-          bindClick('#analyze-btn, button[id*="analyze"], button[id*="start"]', 'start_ai_analyse');
-          bindClick('#chat-send-btn, button[id*="send"]', 'vervolgvraag_verstuurd');
-          bindClick('#share-btn, button[id*="share"]', 'analyse_gedeeld');
-          bindClick('#toggle-panel-btn', 'sidepanel_inklappen_klik');
+          window.oqTrackUmami(isSideframe ? 'open_sideframe' : 'open_hoofdpagina');
 
           document.querySelectorAll('.quick-vraag-btn').forEach((btn) => {
             btn.addEventListener('click', () => {
-              trackFeature('quick_vraag_klik', { label: btn.textContent.trim().slice(0, 40) });
+              window.oqTrackUmami('quick_vraag_klik', { label: btn.textContent.trim().slice(0, 40) });
             });
           });
 
           document.querySelectorAll('button, label').forEach((el) => {
             const txt = (el.textContent || '').toLowerCase();
             if (txt.includes('log-map')) {
-              el.addEventListener('click', () => trackFeature('log_koppelen_map'));
+              el.addEventListener('click', () => window.oqTrackUmami('log_koppelen_map'));
             } else if (txt.includes('.json bestand')) {
-              el.addEventListener('click', () => trackFeature('log_koppelen_bestand'));
+              el.addEventListener('click', () => window.oqTrackUmami('log_koppelen_bestand'));
             } else if (txt.includes('klembord')) {
-              el.addEventListener('click', () => trackFeature('log_koppelen_klembord'));
+              el.addEventListener('click', () => window.oqTrackUmami('log_koppelen_klembord'));
             }
           });
         });
@@ -2750,6 +2703,7 @@ if (false) {
     </script>
   </body>
 </html>
+
 
 
 
