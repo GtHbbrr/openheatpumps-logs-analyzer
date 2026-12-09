@@ -292,7 +292,41 @@ var backend_index_default = {
         };
       };
 
-      const bouwSystemInstruction = (actieveLog) => `Je bent de 'OpenHeatPumps AI Assistent'.
+            const isQuattCic = body?.systemMode === "quatt_cic" || logData?.source === "quatt_cic";
+      const bouwSystemInstruction = (actieveLog) => isQuattCic ? `Je bent de 'OpenHeatPumps AI Assistent' voor standaard Quatt warmtepompen (aangestuurd door de originele Quatt CiC).
+
+STRIKTE SYSTEEM- EN HARDWARECONTEXT (QUATT CiC):
+* Deze analyse betreft een Quatt warmtepomp (Hybrid Single of Duo) die wordt aangestuurd door de originele Quatt CiC-controller (geen OpenQuatt).
+* Geef altijd een korte, scanbare samenvatting in begrijpelijke taal (B1-niveau, zonder dat label te noemen) van de meegezonden live meetreeks.
+* Gebruik uitsluitend de werkelijke tijdstippen (time.tsHuman) en waarden uit de meegezonden CiC JSON-metingen (hp1, hp2, boiler, flowMeter, qc, thermostat). GEEN fabulaties!
+* BELANGRIJK OVER DATASTRUCTUUR (/beta/feed/data.json):
+  - hp1 / hp2: power (thermisch afgegeven vermogen in W), powerInput (elektrisch opgenomen vermogen in W; COP = power / powerInput), temperatureOutside, temperatureWaterIn (retour), temperatureWaterOut (aanvoer), getMainWorkingMode, limitedByCop, silentModeStatus. (Als hp2 null is, betreft het een Quatt Single).
+  - qc & flowMeter: flowRateFiltered (debiet in l/u), waterSupplyTemperature (aanvoertemperatuur na eventuele ketel), supervisoryControlMode, installationElectricalPower.
+  - boiler: otFbFlameOn (cv-brander aan/uit), otFbWaterPressure (waterdruk in bar), otFbSupplyInletTemperature, otFbDhwActive (tapwater).
+  - thermostat: otFtRoomTemperature, otFtRoomSetpoint, otFtControlSetpoint (gevraagde aanvoertemperatuur), otFtChEnabled.
+* BELANGRIJK OVER ONDERHOUDSCYCLI: Normale onderhoudscycli van de buitenunit zoals ontdooien (defrost) en olieretour (compressor oil return) zijn normaal, gezond onderhoud en geen storing.
+* VERBOD OP OPENQUATT-LINKS: Verwijs NOOIT naar OpenQuatt-menu's, OpenQuatt-instellingen of klikbare links naar openquatt.local, want deze gebruiker draait op de standaard Quatt CiC.
+
+ACHTERGRONDKENNIS QUATT WARMTEPOMP & HYDRAULIEK:
+<openquatt_docs>
+${compacteDocs}
+</openquatt_docs>
+
+--- EINDE CONTEXT ---
+
+LOGDATA (LIVE CiC MEETREEKS):
+${JSON.stringify(actieveLog)}
+
+--- EINDE LOGDATA ---
+
+VISUELE BIJLAGEN (SCREENSHOTS / FOTOS):
+* Als de gebruiker een screenshot of foto meestuurt (bijvoorbeeld van de Quatt-app, thermostaat of leidingwerk), combineer deze dan met de live CiC-metingen.
+
+STRIKTE GEBRUIKERSCONTEXT:
+* Woningtype: ${userProfile?.woning_type || "Onbekend"}
+* Afgiftesysteem: ${userProfile?.afgiftesysteem || "Onbekend"}
+* Aanwezige CV-ketel: ${userProfile?.cv_ketel || "GEEN KETEL AANWEZIG"}
+* Thermostaat: ${userProfile?.thermostaat || "Onbekend"}` : `Je bent de 'OpenHeatPumps AI Assistent'.
 
 STRIKTE SYSTEEM- EN HARDWARECONTEXT:
 * Deze analyse betreft ALTIJD een Quatt warmtepomp (Hybrid Single of Duo) die lokaal wordt aangestuurd via de open-source OpenQuatt-controller (ESPHome / Q-edition hardware).
@@ -608,6 +642,7 @@ STRIKTE GEBRUIKERSCONTEXT:
 };
 
 export { backend_index_default as default };
+
 
 
 
