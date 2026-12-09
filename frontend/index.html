@@ -2134,7 +2134,7 @@ function parseMarkdown(tekst) {
             const extV = new URLSearchParams(window.location.search).get('ext_v');
             const appV = (document.body.innerText.match(/v\d+\.\d+\.\d+/) || ['v0.25.0'])[0];
             verBar.innerHTML = `<span>OpenHeatPumps Logs Analyzer ${appV}</span><span>${extV ? 'Browser extensie v' + extV : 'Web / Bookmarklet'}</span>`;
-            bar.insertAdjacentElement('afterend', verBar);
+            document.body.classList.remove('justify-between'); document.body.classList.add('justify-start'); bar.insertAdjacentElement('afterend', verBar);
 
             window.addEventListener('message', async (event) => {
                 const msg = event.data;
@@ -2684,6 +2684,7 @@ if (false) {
     </script>
   </body>
 </html>
+
 
 
 
