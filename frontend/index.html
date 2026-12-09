@@ -2571,8 +2571,74 @@ if (false) {
         });
       })();
     </script>
+      <!-- Uitgebreide Umami Feature & Sideframe Tracking -->
+    <script>
+      (function () {
+        const isSideframe = new URLSearchParams(window.location.search).get('embed') === '1';
+        const modus = isSideframe ? 'sideframe' : 'hoofdpagina';
+
+        function trackFeature(eventName, extraProps = {}) {
+          const payload = Object.assign({ modus }, extraProps);
+          const send = () => {
+            if (window.umami && typeof window.umami.track === 'function') {
+              window.umami.track(eventName, payload);
+            }
+          };
+          if (window.umami) {
+            send();
+          } else {
+            window.addEventListener('load', () => setTimeout(send, 800), { once: true });
+          }
+        }
+
+        // 1. Registreer of de gebruiker in het sideframe of op de hoofdpagina zit
+        trackFeature(isSideframe ? 'open_sideframe' : 'open_hoofdpagina');
+
+        // 2. Registreer live logdata die via postMessage vanuit de extensie/demo binnenkomt
+        window.addEventListener('message', (e) => {
+          if (e.data && e.data.type === 'OQ_LOGDATA') {
+            trackFeature('log_koppelen_live_embed');
+          }
+        });
+
+        // 3. Koppel klik- en uploadacties aan Umami events
+        window.addEventListener('DOMContentLoaded', () => {
+          const bindClick = (selector, eventName, props = {}) => {
+            document.querySelectorAll(selector).forEach((el) => {
+              el.addEventListener('click', () => trackFeature(eventName, props));
+            });
+          };
+
+          // Analyse & chat
+          bindClick('#analyze-btn, button[id*="analyze"], button[id*="start"]', 'start_ai_analyse');
+          bindClick('#chat-send-btn, button[id*="send"]', 'vervolgvraag_verstuurd');
+          bindClick('#share-btn, button[id*="share"]', 'analyse_gedeeld');
+          bindClick('#toggle-panel-btn', 'sidepanel_inklappen_klik');
+
+          // Snelkeuze-vragen
+          document.querySelectorAll('.quick-vraag-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              trackFeature('quick_vraag_klik', { label: btn.textContent.trim().slice(0, 40) });
+            });
+          });
+
+          // Manieren van logboek laden
+          document.querySelectorAll('button, label').forEach((el) => {
+            const txt = (el.textContent || '').toLowerCase();
+            if (txt.includes('log-map')) {
+              el.addEventListener('click', () => trackFeature('log_koppelen_map'));
+            } else if (txt.includes('.json bestand')) {
+              el.addEventListener('click', () => trackFeature('log_koppelen_bestand'));
+            } else if (txt.includes('klembord')) {
+              el.addEventListener('click', () => trackFeature('log_koppelen_klembord'));
+            }
+          });
+        });
+      })();
+    </script>
   </body>
 </html>
+
 
 
 
