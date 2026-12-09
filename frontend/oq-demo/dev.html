@@ -49,10 +49,41 @@
     <script src="./js/mock-incident-scenarios.js?v=q-hp-incidents-v1"></script>
     <script src="./js/mock-entity-defs.js?v=cooling-start-block-v1"></script>
     <script src="./js/mock-fixtures.js?v=odu-settings-v3"></script>
-    <script src="./js/mock-device.js?v=cic-live-v8"></script>
+    <script src="./js/mock-device.js?v=cic-live-v9"></script>
     <script src="./js/openquatt-preview.js?v=learning-explanation-v2"></script>
-  </body>
+  <script id="oq-cic-customizer">
+(function() {
+  if (new URL(window.location.href).searchParams.get('mode') !== 'cic') return;
+  const cleanCicUi = () => {
+    document.querySelectorAll('h1, .brand-title, [class*="title"]').forEach(el => {
+      if (el.textContent.trim() === 'OpenQuatt') el.textContent = 'Quatt (CiC) Live';
+    });
+    document.querySelectorAll('p, span, div').forEach(el => {
+      if (el.children.length === 0 && el.textContent.includes('Stel je OpenQuatt in, volg live')) {
+        el.textContent = 'Volg live de metingen van je Quatt CiC en analyseer de werking met OpenRoosje.';
+      }
+      if (el.children.length === 0 && el.textContent.trim() === 'Vermogensbalans') {
+        const card = el.closest('section, article, div[class*="card"], div[class*="panel"]') || el.parentElement?.parentElement;
+        if (card) card.style.display = 'none';
+      }
+    });
+    document.querySelectorAll('button, a').forEach(btn => {
+      const txt = btn.textContent.trim();
+      if (['Verbruik', 'Leren', 'Instellingen', 'Tijdelijk uitschakelen', 'Stille modus schema', 'Schematisch', 'Handmatig aan'].includes(txt)) {
+        if (txt !== 'Schematisch') {
+          const row = btn.closest('tr, .control-row, .setting-row') || btn;
+          row.style.display = 'none';
+        }
+      }
+    });
+  };
+  new MutationObserver(cleanCicUi).observe(document.documentElement, { childList: true, subtree: true });
+  window.addEventListener('load', cleanCicUi);
+})();
+</script>
+</body>
 </html>
+
 
 
 
