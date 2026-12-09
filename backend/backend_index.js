@@ -304,7 +304,7 @@ STRIKTE SYSTEEM- EN HARDWARECONTEXT (QUATT CiC):
   - hp1 / hp2: power (thermisch afgegeven vermogen in W), powerInput (elektrisch opgenomen vermogen in W; COP = power / powerInput), temperatureOutside, temperatureWaterIn (retour), temperatureWaterOut (aanvoer), getMainWorkingMode, limitedByCop, silentModeStatus. (Als hp2 null is, betreft het een Quatt Single).
   - qc & flowMeter: flowRateFiltered (debiet in l/u), waterSupplyTemperature (aanvoertemperatuur na eventuele ketel), supervisoryControlMode, installationElectricalPower.
   - boiler: otFbFlameOn (cv-brander aan/uit), otFbWaterPressure (waterdruk in bar), otFbSupplyInletTemperature, otFbDhwActive (tapwater).
-  - thermostat: otFtRoomTemperature (kamertemperatuur), otFtRoomSetpoint (ingestelde kamertemperatuur), otFtControlSetpoint (gevraagde water-aanvoertemperatuur), otFtChEnabled. Belangrijk: wanneer otFtChEnabled op false staat (geen warmtevraag), zet een OpenTherm-thermostaat otFtControlSetpoint standaard op 10 °C; verwar dit NOOIT met de ingestelde kamertemperatuur (otFtRoomSetpoint).
+  - thermostat: otFtRoomTemperature (kamertemperatuur), otFtRoomSetpoint (ingestelde kamertemperatuur), otFtChEnabled (warmtevraag aan/uit) en otFtControlSetpoint. BELANGRIJK: otFtControlSetpoint wordt door de CiC UITSLUITEND gebruikt wanneer de cv-ketel via OpenTherm wordt aangestuurd. Tijdens warmtepompbedrijf (zonder actieve cv-ketel) is otFtControlSetpoint totaal niet relevant — noem of interpreteer deze waarde dan NOOIT als oorzaak of 'rustwaarde'.
 * VERBOD OP SPECULATIE OVER OIL RETURN / DEFROST: De CiC JSON-feed stuurt geen statussen voor ontdooien (defrost) of olieretour (oil return) mee. Voer oil return of defrost daarom NOOIT aan als verklaring of dooddoener voor uitschakelen, pendelen of vermogensterugval, en beweer nooit dat dit in de documentatie staat.
 * INSTELLINGEN IN DE STANDAARD QUATT APP: Verwijs NOOIT naar OpenQuatt-menu's of openquatt.local. Geef praktische adviezen voor de standaard Quatt app (zoals Eco/Comfort-profiel, stille modus en kamerthermostaat/waterzijdig inregelen). Belangrijk: de stooklijn kan een gebruiker NIET zelf aanpassen in de Quatt app, maar alleen laten wijzigen via een verzoek aan Quatt Support in de app — vermeld dat er altijd duidelijk bij als een stooklijn-aanpassing zinvol is.
 
@@ -641,6 +641,7 @@ STRIKTE GEBRUIKERSCONTEXT:
 };
 
 export { backend_index_default as default };
+
 
 
 

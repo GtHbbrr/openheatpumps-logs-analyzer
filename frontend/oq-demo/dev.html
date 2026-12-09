@@ -55,8 +55,10 @@
 (function() {
   if (new URL(window.location.href).searchParams.get('mode') !== 'cic') return;
   const cleanCicUi = () => {
-    document.querySelectorAll('h1, .brand-title, [class*="title"]').forEach(el => {
-      if (el.textContent.trim() === 'OpenQuatt') el.textContent = 'Quatt (CiC) Live';
+    document.querySelectorAll('span, div, small').forEach(el => {
+      if (el.children.length === 0 && el.textContent.trim() === 'Preview') {
+        el.textContent = 'Live Demo — Ontdek jouw Quatt met OpenQuatt & OpenRoosje';
+      }
     });
     document.querySelectorAll('p, span, div').forEach(el => {
       if (el.children.length === 0 && el.textContent.includes('Stel je OpenQuatt in, volg live')) {
@@ -83,6 +85,7 @@
 </script>
 </body>
 </html>
+
 
 
 
