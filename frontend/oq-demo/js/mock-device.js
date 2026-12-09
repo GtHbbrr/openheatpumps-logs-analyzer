@@ -6717,9 +6717,13 @@
     const hpCap = (isDuo ? 2 : 1) * unitCap;
 
     // Schaal compressor-frequentie en ventilatorsnelheid mee met het live vermogen
-    const freq1 = pOut1 > 50 ? Math.min(90, Math.max(20, Math.round(20 + (pOut1 / unitCap) * 70))) : 0;
+    const v1Table = ODU_RUNTIME_FREQUENCY_TABLE_V1.heating;
+    const maxV1 = v1Table.length - 1;
+    const lvl1 = pOut1 > 50 ? Math.min(maxV1, Math.max(1, Math.round((pOut1 / unitCap) * maxV1))) : 0;
+    const lvl2 = pOut2 > 50 ? Math.min(maxV1, Math.max(1, Math.round((pOut2 / unitCap) * maxV1))) : 0;
+    const freq1 = v1Table[lvl1] || 0;
     const fan1 = pOut1 > 50 ? Math.min(850, Math.max(350, Math.round(350 + (pOut1 / unitCap) * 500))) : 0;
-    const freq2 = pOut2 > 50 ? Math.min(90, Math.max(20, Math.round(20 + (pOut2 / unitCap) * 70))) : 0;
+    const freq2 = v1Table[lvl2] || 0;
     const fan2 = pOut2 > 50 ? Math.min(850, Math.max(350, Math.round(350 + (pOut2 / unitCap) * 500))) : 0;
 
     setText("text_sensor", "OpenQuatt Installation Topology", isDuo ? "duo" : "single");
@@ -6801,3 +6805,4 @@
     }, 1600);
   }
 }());
+

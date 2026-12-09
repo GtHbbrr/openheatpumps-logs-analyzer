@@ -1522,6 +1522,14 @@ function parseMarkdown(tekst) {
         
                             outputBox.innerHTML += `<br><br><div class="text-xs text-gray-500 mb-1">🤖 Beantwoord via model: ${d.model.toUpperCase()}</div><div><span class="inline-block text-sm max-w-[95%]">${parseMarkdown(d.diagnose)}</span></div>`;
                             chatHistory.push({ role: "model", parts: [{ text: d.diagnose }] });
+                            if (d.status === "error" || String(d.diagnose || "").includes("Het is even druk")) {
+                                const laatsteUserMsg = [...chatHistory].reverse().find(m => m.role === "user" && m.parts?.[0]?.text);
+                                const inp = document.querySelector('#chat-container textarea, #chat-container input[type=text]');
+                                if (laatsteUserMsg && inp) {
+                                    inp.value = laatsteUserMsg.parts[0].text;
+                                    inp.dispatchEvent(new Event('input', { bubbles: true }));
+                                }
+                            }
                             
                             if (usedModelBadge) {
                                 usedModelBadge.innerHTML = `ENGINE MOTOR: ${d.model.toUpperCase()} (FREE ROTATION)`;
@@ -2707,6 +2715,7 @@ if (false) {
     </script>
   </body>
 </html>
+
 
 
 
