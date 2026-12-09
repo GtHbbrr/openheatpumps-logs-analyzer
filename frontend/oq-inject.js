@@ -48,7 +48,7 @@
 
   const baseUrl = ['https://', 'openheatpumps', '.nl'].join('');
   const aiFrame = document.createElement('iframe');
-  aiFrame.src = baseUrl + '/?embed=1&ext_v=0.2.8';
+  aiFrame.src = baseUrl + '/?embed=1&ext_v=0.2.10';
   aiFrame.style.cssText = 'width:100%;height:100%;border:0';
 
   aside.appendChild(aiFrame);
@@ -110,6 +110,7 @@
     }
   });
 })();
+
 
 
 
