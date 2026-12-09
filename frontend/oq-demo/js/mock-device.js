@@ -6718,6 +6718,14 @@
     setNumber("HP1 - Water in temperature", Number(hp1.temperatureWaterIn ?? 0), "°C");
     setNumber("HP1 - Water out temperature", Number(hp1.temperatureWaterOut ?? 0), "°C");
     setText("text_sensor", "HP1 - Working Mode Label", pOut1 > 50 ? "Heating" : "Standby");
+    setNumber("HP1 - Flow", isDuo ? Math.round(flow / 2) : flow, "L/h");
+    setNumber("HP1 - Fan speed", pOut1 > 50 ? 620 : 0, "rpm");
+    setText("text_sensor", "HP1 - Active Failures List", "None");
+    if (isDuo) {
+      setNumber("HP2 - Flow", Math.round(flow / 2), "L/h");
+      setNumber("HP2 - Fan speed", pOut2 > 50 ? 620 : 0, "rpm");
+      setText("text_sensor", "HP2 - Active Failures List", "None");
+    }
     setText("text_sensor", "OpenQuatt Installation Topology", isDuo ? "duo" : "single");
     setBinary("HP1 - Defrost", false);
     setNumber("HP1 - Compressor frequency", pOut1 > 50 ? 35 : 0, "Hz");
@@ -6775,6 +6783,7 @@
     }, 1600);
   }
 }());
+
 
 
 
