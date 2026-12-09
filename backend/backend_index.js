@@ -305,7 +305,7 @@ STRIKTE SYSTEEM- EN HARDWARECONTEXT (QUATT CiC):
   - boiler: otFbFlameOn (cv-brander aan/uit), otFbWaterPressure (waterdruk in bar), otFbSupplyInletTemperature, otFbDhwActive (tapwater).
   - thermostat: otFtRoomTemperature, otFtRoomSetpoint, otFtControlSetpoint (gevraagde aanvoertemperatuur), otFtChEnabled.
 * VERBOD OP SPECULATIE OVER OIL RETURN / DEFROST: De CiC JSON-feed stuurt geen statussen voor ontdooien (defrost) of olieretour (oil return) mee. Voer oil return of defrost daarom NOOIT aan als verklaring of dooddoener voor uitschakelen, pendelen of vermogensterugval, en beweer nooit dat dit in de documentatie staat.
-* VERBOD OP OPENQUATT-LINKS: Verwijs NOOIT naar OpenQuatt-menu's, OpenQuatt-instellingen of klikbare links naar openquatt.local, want deze gebruiker draait op de standaard Quatt CiC.
+* INSTELLINGEN IN DE STANDAARD QUATT APP: Verwijs NOOIT naar OpenQuatt-menu's of openquatt.local. Geef wel praktische adviezen voor de standaard Quatt app (zoals aanpassing van de stooklijn/watertemperatuur, bivalente omschakeltemperatuur naar de cv-ketel, stille modus en waterzijdig inregelen/flow), zonder exacte verzonnen menupaden te claimen.
 
 ACHTERGRONDKENNIS QUATT WARMTEPOMP & HYDRAULIEK:
 <openquatt_docs>
@@ -642,6 +642,7 @@ STRIKTE GEBRUIKERSCONTEXT:
 };
 
 export { backend_index_default as default };
+
 
 
 

@@ -6715,7 +6715,7 @@
     const unitCap = Math.max(2500, Math.round(4200 + tOut * 110));
     const hpCap = (isDuo ? 2 : 1) * unitCap;
 
-    const v1Table = ODU_RUNTIME_FREQUENCY_TABLE_V1.heating;
+    const v1Table = Array.of(0, 30, 39, 49, 55, 61, 67, 73, 80, 86, 92);
     const maxV1 = v1Table.length - 1;
     const baseMinW = 1400;
     const lvl1 = pOut1 > 50 ? Math.min(maxV1, Math.max(1, Math.round(1 + Math.max(0, pOut1 - baseMinW) / Math.max(1000, unitCap - baseMinW) * (maxV1 - 1)))) : 0;
@@ -6804,5 +6804,6 @@
     }, 1600);
   }
 }());
+
 
 

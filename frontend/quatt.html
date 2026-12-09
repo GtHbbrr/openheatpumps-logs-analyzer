@@ -155,7 +155,7 @@
       if (!msg || typeof msg !== 'object') return;
 
       if (msg.source === 'oq-cic-extension') {
-        installBanner.classList.add('hidden');
+        installBanner.classList.add('hidden'); document.getElementById('btn-dl-cic-ext')?.classList.add('hidden');
         rescanBtn.classList.remove('hidden');
 
         if (msg.type === 'CIC_STATUS' && msg.status === 'searching') {
@@ -192,6 +192,7 @@
   </script>
 </body>
 </html>
+
 
 
 
