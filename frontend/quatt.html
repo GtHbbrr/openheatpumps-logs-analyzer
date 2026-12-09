@@ -1,0 +1,201 @@
+﻿<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenHeatPumps — Quatt (CiC) Live Dashboard & AI Assistent</title>
+  <link rel="stylesheet" href="https://cloudflare.com">
+  <script defer src="https://aldisluitaf.nl" data-website-id="f27ff60f-04e7-4bfc-afb1-dfaa1fdb384a"></script>
+  <style>
+    #drawer-resizer {
+      width: 6px;
+      cursor: ew-resize;
+      background-color: #1f2937;
+      transition: background-color 0.15s ease;
+      position: relative;
+      z-index: 30;
+      flex-shrink: 0;
+    }
+    #drawer-resizer:hover, #drawer-resizer.resizing { background-color: #f97316; }
+  </style>
+</head>
+<body class="bg-gray-900 text-white h-screen overflow-hidden flex flex-col">
+  <header class="bg-gray-950 border-b border-gray-800 px-4 py-2 flex flex-wrap items-center justify-between gap-3 text-xs z-20">
+    <div class="flex items-center gap-3 flex-wrap">
+      <span class="font-bold text-orange-500 text-sm">🔥 Quatt (CiC) Live + AI Assistent</span>
+      <span id="cic-status-badge" class="text-yellow-300 bg-yellow-950/50 border border-yellow-800 px-2.5 py-0.5 rounded">
+        ⏳ Zoeken naar Quatt (CiC) Live Brug extensie...
+      </span>
+      <button id="btn-rescan-cic" type="button" class="hidden bg-gray-800 hover:bg-gray-700 text-gray-300 px-2.5 py-1 rounded border border-gray-700 cursor-pointer">
+        🔄 Opnieuw zoeken
+      </button>
+    </div>
+    <div class="flex items-center gap-2">
+      <a href="./quatt-cic-extension.zip" download="quatt-cic-extension.zip" id="btn-dl-cic-ext"
+         class="bg-gray-800 hover:bg-gray-700 text-orange-300 border border-orange-800/70 px-2.5 py-1 rounded font-medium">
+        ⬇️ Extensie v0.1.0 (ZIP)
+      </a>
+      <button id="toggle-drawer" type="button" class="bg-orange-600 hover:bg-orange-500 text-white px-3 py-1 rounded font-semibold shadow cursor-pointer">
+        ✨ AI Hulp sluiten
+      </button>
+    </div>
+  </header>
+
+  <div id="ext-install-banner" class="bg-gray-950 border-b border-orange-800/60 px-4 py-3 text-xs text-gray-300 flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <strong class="text-orange-400">Koppel je Quatt CiC in 20 seconden:</strong>
+      1. Download <a href="./quatt-cic-extension.zip" download="quatt-cic-extension.zip" class="text-orange-300 underline font-semibold">quatt-cic-extension.zip (v0.1.0)</a> en pak uit.
+      2. Open <code class="bg-gray-900 px-1.5 py-0.5 rounded text-blue-300">chrome://extensions</code> → zet <strong>Ontwikkelaarsmodus</strong> aan → <strong>Uitgepakte extensie laden</strong>.
+      3. Ververs deze pagina: je CiC wordt automatisch op je netwerk gevonden!
+    </div>
+  </div>
+
+  <div id="split-container" class="flex-1 flex overflow-hidden relative">
+    <iframe
+      id="cic-dashboard-frame"
+      src="./oq-demo/dev.html?view=overview&mode=cic"
+      class="flex-1 h-full border-0 bg-white min-w-0"
+      title="Quatt CiC Live Dashboard">
+    </iframe>
+
+    <div id="drawer-resizer" title="Sleep om de breedte van het zijpaneel aan te passen"></div>
+
+    <aside id="ai-drawer" class="bg-gray-950 flex-shrink-0 h-full" style="width: 460px; max-width: 100vw;">
+      <iframe id="ai-frame" src="./?embed=1&mode=cic&ext_v=cic-0.1.0" class="w-full h-full border-0" title="Quatt AI Assistent"></iframe>
+    </aside>
+  </div>
+
+  <script>
+    const dashFrame = document.getElementById('cic-dashboard-frame');
+    const aiFrame = document.getElementById('ai-frame');
+    const drawer = document.getElementById('ai-drawer');
+    const resizer = document.getElementById('drawer-resizer');
+    const splitContainer = document.getElementById('split-container');
+    const toggleBtn = document.getElementById('toggle-drawer');
+    const statusBadge = document.getElementById('cic-status-badge');
+    const rescanBtn = document.getElementById('btn-rescan-cic');
+    const installBanner = document.getElementById('ext-install-banner');
+
+    const WIDTH_KEY = 'oq_sideframe_width_v1';
+    const savedWidth = parseInt(localStorage.getItem(WIDTH_KEY), 10);
+    if (savedWidth >= 300 && savedWidth <= window.innerWidth - 250) {
+      drawer.style.width = savedWidth + 'px';
+    }
+
+    let aiReady = false;
+    let isResizing = false;
+    let activeMinutes = 15;
+    const sampleBuffer = [];
+    const MAX_SAMPLES = 2160; // max 6 uur bij 10s interval
+
+    toggleBtn.addEventListener('click', () => {
+      const hidden = drawer.classList.toggle('hidden');
+      resizer.classList.toggle('hidden', hidden);
+      toggleBtn.textContent = hidden ? '✨ AI Hulp openen' : '✨ AI Hulp sluiten';
+    });
+
+    resizer.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      isResizing = true;
+      resizer.classList.add('resizing');
+      document.body.style.cursor = 'ew-resize';
+      document.body.style.userSelect = 'none';
+      dashFrame.style.pointerEvents = 'none';
+      aiFrame.style.pointerEvents = 'none';
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!isResizing) return;
+      const rect = splitContainer.getBoundingClientRect();
+      const newWidth = rect.right - e.clientX;
+      if (newWidth >= 300 && newWidth <= rect.width - 250) {
+        drawer.style.width = Math.round(newWidth) + 'px';
+        localStorage.setItem(WIDTH_KEY, Math.round(newWidth));
+      }
+    });
+
+    window.addEventListener('mouseup', () => {
+      if (!isResizing) return;
+      isResizing = false;
+      resizer.classList.remove('resizing');
+      document.body.style.cursor = '';
+      document.body.style.userSelect = '';
+      dashFrame.style.pointerEvents = 'auto';
+      aiFrame.style.pointerEvents = 'auto';
+    });
+
+    rescanBtn.addEventListener('click', () => {
+      statusBadge.textContent = '⏳ Opnieuw zoeken naar Quatt CiC op je netwerk...';
+      window.postMessage({ type: 'CIC_RESCAN_REQUEST' }, '*');
+    });
+
+    function buildCicLogPayload(mins) {
+      const sliceCount = mins > 0 ? Math.max(1, Math.round((mins * 60) / 10)) : sampleBuffer.length;
+      const chosen = sampleBuffer.slice(-sliceCount);
+      const durationS = chosen.length > 1 ? (chosen.length - 1) * 10 : 10;
+      const totalAvailMin = Math.max(1, Math.round((sampleBuffer.length * 10) / 60));
+      return {
+        source: 'quatt_cic',
+        recording: {
+          interval_s: 10,
+          sample_count: chosen.length,
+          duration_s: durationS,
+          beschikbaar_totaal_min: totalAvailMin
+        },
+        samples: chosen
+      };
+    }
+
+    function pushLogToAi(forceSend = false) {
+      if (!aiReady || !aiFrame.contentWindow || sampleBuffer.length === 0) return;
+      // Stuur direct bij de eerste 3 metingen of bij expliciete wissel, daarna elke minuut (6 samples)
+      if (!forceSend && sampleBuffer.length > 3 && sampleBuffer.length % 6 !== 0) return;
+      aiFrame.contentWindow.postMessage({
+        type: 'OQ_LOGDATA',
+        logData: buildCicLogPayload(activeMinutes),
+        requestedMinutes: activeMinutes
+      }, '*');
+    }
+
+    window.addEventListener('message', (event) => {
+      const msg = event.data;
+      if (!msg || typeof msg !== 'object') return;
+
+      if (msg.source === 'oq-cic-extension') {
+        installBanner.classList.add('hidden');
+        rescanBtn.classList.remove('hidden');
+
+        if (msg.type === 'CIC_STATUS' && msg.status === 'searching') {
+          statusBadge.textContent = '⏳ Automatisch zoeken naar Quatt CiC op je netwerk...';
+          statusBadge.className = 'text-yellow-300 bg-yellow-950/50 border border-yellow-800 px-2.5 py-0.5 rounded';
+        } else if (msg.type === 'CIC_STATUS' && msg.status === 'not_found') {
+          statusBadge.textContent = '⚠️ Geen Quatt CiC gevonden op poort 8080 (klik Opnieuw zoeken)';
+          statusBadge.className = 'text-red-300 bg-red-950/50 border border-red-800 px-2.5 py-0.5 rounded';
+        } else if (msg.type === 'CIC_LIVE_SAMPLE' && msg.feed) {
+          sampleBuffer.push(msg.feed);
+          if (sampleBuffer.length > MAX_SAMPLES) sampleBuffer.shift();
+
+          const minsRecorded = Math.max(1, Math.round((sampleBuffer.length * 10) / 60));
+          statusBadge.textContent = `🟢 Live Quatt CiC (${msg.ip}) • ${sampleBuffer.length} metingen (${minsRecorded} min)`;
+          statusBadge.className = 'text-green-400 bg-green-950/50 border border-green-800 px-2.5 py-0.5 rounded font-medium';
+
+          if (dashFrame.contentWindow) {
+            dashFrame.contentWindow.postMessage({ type: 'OQ_CIC_LIVE_FEED', feed: msg.feed }, '*');
+          }
+          pushLogToAi(sampleBuffer.length <= 2);
+        }
+      } else if (msg.type === 'OQ_EMBED_READY') {
+        aiReady = true;
+        pushLogToAi(true);
+      } else if (msg.type === 'OQ_REQUEST_LOG') {
+        activeMinutes = Number(msg.minutes ?? 15);
+        pushLogToAi(true);
+      } else if (msg.type === 'OQ_CLOSE_DRAWER') {
+        drawer.classList.add('hidden');
+        resizer.classList.add('hidden');
+        toggleBtn.textContent = '✨ AI Hulp openen';
+      }
+    });
+  </script>
+</body>
+</html>

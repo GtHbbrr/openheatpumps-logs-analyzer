@@ -1,4 +1,4 @@
-(function () {
+﻿(function () {
   const OPENQUATT_RESUME_CLEAR_VALUE = "2000-01-01 00:00:00";
   const OPENQUATT_AUTH_RECOVERY_WINDOW_MS = 600000;
   const DEBUG_RECORDING_BUFFER_BYTES = 2 * 1024 * 1024;
@@ -6673,7 +6673,92 @@
   applyOduWriteTestState();
   updateSummary();
   installFetchMock();
-  window.setInterval(() => {
-    stepSimulation();
-  }, 1600);
+  const isCicLiveMode = new URL(window.location.href).searchParams.get("mode") === "cic";
+
+  window.applyLiveCicFeed = function (d) {
+    if (!d || typeof d !== "object") return;
+    const isDuo = Boolean(d.hp2 && typeof d.hp2 === "object");
+    if ((isDuo ? "duo" : "single") !== state.installation) {
+      setInstallationMode(isDuo ? "duo" : "single");
+    }
+
+    const hp1 = d.hp1 || {};
+    const hp2 = d.hp2 || {};
+    const qc = d.qc || {};
+    const fm = d.flowMeter || {};
+    const boiler = d.boiler || {};
+    const therm = d.thermostat || {};
+
+    const pOut1 = Number(hp1.power) || 0;
+    const pIn1 = Number(hp1.powerInput) || 0;
+    const cop1 = pIn1 > 20 ? Number((pOut1 / pIn1).toFixed(2)) : 0;
+
+    const pOut2 = isDuo ? (Number(hp2.power) || 0) : 0;
+    const pIn2 = isDuo ? (Number(hp2.powerInput) || 0) : 0;
+    const cop2 = pIn2 > 20 ? Number((pOut2 / pIn2).toFixed(2)) : 0;
+
+    const totHeat = pOut1 + pOut2;
+    const totIn = pIn1 + pIn2;
+    const totCop = totIn > 20 ? Number((totHeat / totIn).toFixed(2)) : 0;
+
+    const tOut = Number(hp1.temperatureOutside ?? 0);
+    const tSupply = Number(fm.waterSupplyTemperature ?? hp1.temperatureWaterOut ?? 0);
+    const tRoom = Number(therm.otFtRoomTemperature ?? 0);
+    const tSet = Number(therm.otFtRoomSetpoint ?? 0);
+    const flow = Number(qc.flowRateFiltered ?? 0);
+
+    setNumber("HP1 - Heat Power", pOut1, "W");
+    setNumber("HP1 - Power Input", pIn1, "W");
+    setNumber("HP1 - COP", cop1, "");
+    setNumber("HP1 - Outside temperature", tOut, "°C");
+    setNumber("HP1 - Water in temperature", Number(hp1.temperatureWaterIn ?? 0), "°C");
+    setNumber("HP1 - Water out temperature", Number(hp1.temperatureWaterOut ?? 0), "°C");
+    setEntity("text_sensor", "HP1 - Working Mode Label", { value: pOut1 > 50 ? "Verwarmen (CiC)" : "Stand-by (CiC)", state: pOut1 > 50 ? "Verwarmen (CiC)" : "Stand-by (CiC)" });
+
+    if (isDuo) {
+      setNumber("HP2 - Heat Power", pOut2, "W");
+      setNumber("HP2 - Power Input", pIn2, "W");
+      setNumber("HP2 - COP", cop2, "");
+      setNumber("HP2 - Outside temperature", Number(hp2.temperatureOutside ?? tOut), "°C");
+      setNumber("HP2 - Water in temperature", Number(hp2.temperatureWaterIn ?? 0), "°C");
+      setNumber("HP2 - Water out temperature", Number(hp2.temperatureWaterOut ?? 0), "°C");
+    }
+
+    setNumber("Total Heat Power", totHeat, "W");
+    setNumber("Total Power Input", totIn, "W");
+    setNumber("Total COP", totCop, "");
+    setNumber("Water Supply Temp (Selected)", tSupply, "°C");
+    setNumber("Water Supply Temp", tSupply, "°C");
+    setNumber("Outside Temperature (Selected)", tOut, "°C");
+    setNumber("Room Temperature (Selected)", tRoom, "°C");
+    setNumber("Room Setpoint (Selected)", tSet, "°C");
+    setNumber("Flow average (Selected)", flow, "L/h");
+    setNumber("Heating Supply Target (Effective)", Number(therm.otFtControlSetpoint ?? 0), "°C");
+
+    setNumber("CIC - Water Supply Temp", tSupply, "°C");
+    setNumber("CIC - Boiler Water Pressure", Number(boiler.otFbWaterPressure ?? 0), "bar");
+    setNumber("CIC - Control setpoint", Number(therm.otFtControlSetpoint ?? 0), "°C");
+    setNumber("CIC - Room setpoint", tSet, "°C");
+    setNumber("CIC - Room temperature", tRoom, "°C");
+    setNumber("CIC - Flowrate (filtered)", flow, "L/h");
+    setEntity("binary_sensor", "CIC - JSON Feed OK", { value: true, state: "ON" });
+    setEntity("binary_sensor", "CIC - CH enabled", { value: Boolean(therm.otFtChEnabled), state: therm.otFtChEnabled ? "ON" : "OFF" });
+    setEntity("binary_sensor", "OTB - Flame On", { value: Boolean(boiler.otFbFlameOn), state: boiler.otFbFlameOn ? "ON" : "OFF" });
+    setEntity("binary_sensor", "Boiler active", { value: Boolean(boiler.otFbFlameOn), state: boiler.otFbFlameOn ? "ON" : "OFF" });
+
+    notifyMockUpdated();
+  };
+
+  window.addEventListener("message", (event) => {
+    if (event.data && event.data.type === "OQ_CIC_LIVE_FEED" && event.data.feed) {
+      window.applyLiveCicFeed(event.data.feed);
+    }
+  });
+
+  if (!isCicLiveMode) {
+    window.setInterval(() => {
+      stepSimulation();
+    }, 1600);
+  }
 }());
+

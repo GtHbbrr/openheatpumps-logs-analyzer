@@ -1313,7 +1313,7 @@ function parseMarkdown(tekst) {
                         userProfile: profile, 
                         logData: activeLogData, 
                         messages: chatHistory,
-                        preferredModel: null
+                        preferredModel: null, systemMode: activeLogData?.source === 'quatt_cic' ? 'quatt_cic' : 'openquatt'
                     }) 
                 });
 
@@ -1455,7 +1455,7 @@ function parseMarkdown(tekst) {
                         userProfile: profile, 
                         logData: activeLogData, 
                         messages: chatHistory,
-                        preferredModel: activeSessionModel
+                        preferredModel: activeSessionModel, systemMode: activeLogData?.source === 'quatt_cic' ? 'quatt_cic' : 'openquatt'
                     }) 
                 });
                 
@@ -2154,7 +2154,7 @@ function parseMarkdown(tekst) {
                         const uIdx = cols.indexOf('uptimeMs');
                         const ivS = Number(msg.logData.recording?.interval_s) || 10;
                         let actualMins = 0;
-                        if (rawSamples.length > 1) {
+                        if (msg.logData.source !== 'quatt_cic' && rawSamples.length > 1) {
                             let curU = (Array.isArray(msg.logData.initial) && uIdx !== -1) ? Number(msg.logData.initial.find(p => Number(p[0]) === uIdx)?.[1]) : NaN;
                             const times = rawSamples.map((s, idx) => {
                                 const ch = (uIdx !== -1 && Array.isArray(s[1])) ? s[1].find(p => Number(p[0]) === uIdx) : null;
@@ -2636,7 +2636,7 @@ if (false) {
         const refUrl = (document.referrer || (window.location.ancestorOrigins && window.location.ancestorOrigins[0]) || '').toLowerCase();
         const embedOmgeving = !isSideframe
           ? 'hoofdsite'
-          : (refUrl.includes('embed-poc') || refUrl.includes('ai-demo.'))
+          : (refUrl.includes('/quatt') || params.get('mode') === 'cic') ? 'quatt_cic' : (refUrl.includes('embed-poc') || refUrl.includes('ai-demo.'))
             ? 'demo_omgeving'
             : (refUrl.includes('openquatt.local') || /^https?:\/\/(192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(refUrl) || params.has('ext_v'))
               ? 'openquatt_local'
@@ -2703,6 +2703,7 @@ if (false) {
     </script>
   </body>
 </html>
+
 
 
 
