@@ -6710,22 +6710,20 @@
     const flow = Number(qc.flowRateFiltered ?? 0);
     const chEnabled = Boolean(therm.otFtChEnabled);
 
-    // Live Power House simulatie op basis van actuele binnen- en buitentemperatuur
     const pHouse = Math.max(0, Math.round((tRoom - tOut) * 180));
     const pReq = chEnabled ? Math.max(0, Math.round(pHouse + (tSet - tRoom) * 1200)) : 0;
     const unitCap = Math.max(2500, Math.round(4200 + tOut * 110));
     const hpCap = (isDuo ? 2 : 1) * unitCap;
 
-    // Schaal compressor-frequentie en ventilatorsnelheid mee met het live vermogen
     const v1Table = ODU_RUNTIME_FREQUENCY_TABLE_V1.heating;
     const maxV1 = v1Table.length - 1;
     const baseMinW = 1400;
     const lvl1 = pOut1 > 50 ? Math.min(maxV1, Math.max(1, Math.round(1 + Math.max(0, pOut1 - baseMinW) / Math.max(1000, unitCap - baseMinW) * (maxV1 - 1)))) : 0;
     const lvl2 = pOut2 > 50 ? Math.min(maxV1, Math.max(1, Math.round(1 + Math.max(0, pOut2 - baseMinW) / Math.max(1000, unitCap - baseMinW) * (maxV1 - 1)))) : 0;
-    const v1Table = ODU_RUNTIME_FREQUENCY_TABLE_V1.heating; const maxV1 = v1Table.length - 1; const lvl1 = pOut1 > 50 ? Math.min(maxV1, Math.max(1, Math.round(1 + Math.max(0, pOut1 - 1400) / Math.max(1000, unitCap - 1400) * (maxV1 - 1)))) : 0; const freq1 = v1Table[lvl1] || 0;
-    const fan1 = pOut1 > 50 ? Math.min(850, Math.max(350, Math.round(350 + (pOut1 / unitCap) * 500))) : 0;
-    const lvl2 = pOut2 > 50 ? Math.min(maxV1, Math.max(1, Math.round(1 + Math.max(0, pOut2 - 1400) / Math.max(1000, unitCap - 1400) * (maxV1 - 1)))) : 0; const freq2 = v1Table[lvl2] || 0;
-    const fan2 = pOut2 > 50 ? Math.min(850, Math.max(350, Math.round(350 + (pOut2 / unitCap) * 500))) : 0;
+    const freq1 = v1Table[lvl1] || 0;
+    const freq2 = v1Table[lvl2] || 0;
+    const fan1 = lvl1 > 0 ? Math.min(850, Math.max(350, Math.round(350 + (lvl1 / maxV1) * 500))) : 0;
+    const fan2 = lvl2 > 0 ? Math.min(850, Math.max(350, Math.round(350 + (lvl2 / maxV1) * 500))) : 0;
 
     setText("text_sensor", "OpenQuatt Installation Topology", isDuo ? "duo" : "single");
     setText("text_sensor", "Control Mode (Label)", "CiC (Live)");
