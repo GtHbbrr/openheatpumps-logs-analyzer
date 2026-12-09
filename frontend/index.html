@@ -2644,6 +2644,50 @@ if (false) {
           }
         }
 
+        // 2a. Meet automatisch of AI-aanroepen lukken of mislukken (bijv. 429/503 op Gemini free tier)
+        const origFetch = window.fetch.bind(window);
+        window.fetch = async function (...args) {
+          const reqUrl = typeof args[0] === 'string' ? args[0] : (args[0]?.url || '');
+          const isAiCall = reqUrl.includes('/analyze') || reqUrl.includes('/chat') || reqUrl.includes('/diagnose') || reqUrl.includes('workers.dev') || reqUrl.includes('openheatpumps.nl/api');
+          if (!isAiCall) return origFetch(...args);
+
+          const t0 = performance.now();
+          try {
+            const response = await origFetch(...args);
+            const duurSec = Math.round((performance.now() - t0) / 100) / 10;
+            const clone = response.clone();
+            clone.json().then((data) => {
+              if (response.ok && data && !data.error) {
+                trackFeature('ai_call_gelukt', {
+                  http_status: response.status,
+                  model: data.model || data.usedModel || 'onbekend',
+                  duur_sec: duurSec
+                });
+              } else {
+                trackFeature('ai_call_mislukt', {
+                  http_status: response.status,
+                  reden: String(data?.error || response.statusText || 'Fout antwoord').slice(0, 80),
+                  duur_sec: duurSec
+                });
+              }
+            }).catch(() => {
+              trackFeature(response.ok ? 'ai_call_gelukt' : 'ai_call_mislukt', {
+                http_status: response.status,
+                duur_sec: duurSec
+              });
+            });
+            return response;
+          } catch (err) {
+            const duurSec = Math.round((performance.now() - t0) / 100) / 10;
+            trackFeature('ai_call_mislukt', {
+              http_status: 0,
+              reden: String(err?.message || 'Netwerkfout').slice(0, 80),
+              duur_sec: duurSec
+            });
+            throw err;
+          }
+        };
+
         window.addEventListener('message', (e) => {
           if (e.data && e.data.type === 'OQ_LOGDATA') {
             trackFeature('log_koppelen_live_embed');
@@ -2685,6 +2729,7 @@ if (false) {
     </script>
   </body>
 </html>
+
 
 
 
