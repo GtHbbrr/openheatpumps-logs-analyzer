@@ -79,6 +79,10 @@
     const toggleBtn = document.getElementById('toggle-drawer');
     const statusEl = document.getElementById('poc-status');
     const navBadge = document.getElementById('nav-badge');
+    const savedWidth = parseInt(localStorage.getItem('oq_sideframe_width_v1'), 10);
+    if (savedWidth >= 300 && savedWidth <= window.innerWidth - 250) {
+      drawer.style.width = savedWidth + 'px';
+    }
     let cachedLog = null;
     let aiReady = false;
     let isResizing = false;
@@ -185,3 +189,4 @@
   </script>
 </body>
 </html>
+
