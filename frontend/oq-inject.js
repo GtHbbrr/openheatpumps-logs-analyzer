@@ -1,15 +1,26 @@
 ﻿(() => {
+  const applyLayoutWidth = (widthPx) => {
+    const contentWidth = widthPx > 0 ? `calc(100vw - ${widthPx}px)` : '';
+    document.documentElement.style.width = contentWidth;
+    document.documentElement.style.overflowX = widthPx > 0 ? 'hidden' : '';
+    document.body.style.width = contentWidth;
+    document.body.style.maxWidth = contentWidth;
+    document.body.style.marginRight = widthPx > 0 ? `${widthPx}px` : '0';
+  };
+
   const existing = document.getElementById('oq-ai-drawer');
   if (existing) {
     const hidden = existing.style.display === 'none';
     existing.style.display = hidden ? 'block' : 'none';
-    document.body.style.marginRight = hidden ? existing.style.width : '0';
+    const currentW = parseInt(existing.style.width, 10) || 440;
+    applyLayoutWidth(hidden ? currentW : 0);
     return;
   }
 
   let drawerWidth = 440;
-  document.body.style.transition = 'margin-right 0.2s ease';
-  document.body.style.marginRight = drawerWidth + 'px';
+  document.documentElement.style.transition = 'width 0.2s ease';
+  document.body.style.transition = 'width 0.2s ease, margin-right 0.2s ease';
+  applyLayoutWidth(drawerWidth);
 
   const aside = document.createElement('aside');
   aside.id = 'oq-ai-drawer';
@@ -28,7 +39,7 @@
   closeBtn.style.cssText = 'position:absolute;top:6px;right:10px;z-index:100000;background:#1f2937;color:#d1d5db;border:1px solid #374151;border-radius:4px;padding:2px 7px;font-size:12px;cursor:pointer';
   closeBtn.onclick = () => {
     aside.style.display = 'none';
-    document.body.style.marginRight = '0';
+    applyLayoutWidth(0);
   };
 
   const baseUrl = ['https://', 'openheatpumps', '.nl'].join('');
@@ -46,6 +57,7 @@
     isResizing = true;
     resizer.style.background = '#f97316';
     document.body.style.cursor = 'ew-resize';
+    document.documentElement.style.transition = 'none';
     document.body.style.transition = 'none';
     document.body.style.userSelect = 'none';
     iframe.style.pointerEvents = 'none';
@@ -57,7 +69,7 @@
     if (newWidth >= 300 && newWidth <= window.innerWidth - 250) {
       drawerWidth = newWidth;
       aside.style.width = drawerWidth + 'px';
-      document.body.style.marginRight = drawerWidth + 'px';
+      applyLayoutWidth(drawerWidth);
     }
   });
 
@@ -66,7 +78,8 @@
     isResizing = false;
     resizer.style.background = 'transparent';
     document.body.style.cursor = '';
-    document.body.style.transition = 'margin-right 0.2s ease';
+    document.documentElement.style.transition = 'width 0.2s ease';
+    document.body.style.transition = 'width 0.2s ease, margin-right 0.2s ease';
     document.body.style.userSelect = '';
     iframe.style.pointerEvents = 'auto';
   });
