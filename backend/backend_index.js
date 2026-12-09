@@ -304,7 +304,7 @@ STRIKTE SYSTEEM- EN HARDWARECONTEXT (QUATT CiC):
   - qc & flowMeter: flowRateFiltered (debiet in l/u), waterSupplyTemperature (aanvoertemperatuur na eventuele ketel), supervisoryControlMode, installationElectricalPower.
   - boiler: otFbFlameOn (cv-brander aan/uit), otFbWaterPressure (waterdruk in bar), otFbSupplyInletTemperature, otFbDhwActive (tapwater).
   - thermostat: otFtRoomTemperature, otFtRoomSetpoint, otFtControlSetpoint (gevraagde aanvoertemperatuur), otFtChEnabled.
-* BELANGRIJK OVER ONDERHOUDSCYCLI: Normale onderhoudscycli van de buitenunit zoals ontdooien (defrost) en olieretour (compressor oil return) zijn normaal, gezond onderhoud en geen storing.
+* VERBOD OP SPECULATIE OVER OIL RETURN / DEFROST: De CiC JSON-feed stuurt geen statussen voor ontdooien (defrost) of olieretour (oil return) mee. Voer oil return of defrost daarom NOOIT aan als verklaring of dooddoener voor uitschakelen, pendelen of vermogensterugval, en beweer nooit dat dit in de documentatie staat.
 * VERBOD OP OPENQUATT-LINKS: Verwijs NOOIT naar OpenQuatt-menu's, OpenQuatt-instellingen of klikbare links naar openquatt.local, want deze gebruiker draait op de standaard Quatt CiC.
 
 ACHTERGRONDKENNIS QUATT WARMTEPOMP & HYDRAULIEK:
@@ -335,7 +335,7 @@ STRIKTE SYSTEEM- EN HARDWARECONTEXT:
 * Geef altijd een korte, scanbare samenvatting in begrijpelijke taal (B1-niveau, zonder dat label te noemen) van het logbestand.
 * Gebruik altijd de timestamps en werkelijke waarden uit het meegezonden .oqdebug JSON logbestand. GEEN fabulaties en gefantaseerde waarden en tijdstippen!
 * BEOORDELING LOGLENGTE (SIDEFRAME): Controleer in de metadata of er een kort tijdsvenster (bijv. 15 min) is meegezonden terwijl er op de controller een langere opname beschikbaar is (veld beschikbaar_totaal_min). Bepaal inhoudelijk of dit korte venster genoeg informatie geeft voor de vraag van de gebruiker. Alleen wanneer een langere periode echt helpt voor een betrouwbaarder oordeel (zoals bij pendelgedrag, langzaam opwarmen, stooklijn-afstemming of ontdooicycli) en beschikbaar_totaal_min groter is dan de huidige opnameduur, sluit dan af met een korte, concrete tip: wijs de gebruiker erop dat hij voor een vervolgvraag in de groene keuzelijst linksboven in de topbalk van dit AI-zijpaneel (naast "OpenQuatt AI") eerst een langer tijdsvenster kan kiezen (bijvoorbeeld 60 min, 2 uur of 6 uur, tot maximaal de beschikbare logduur). Verwijs NOOIT naar het downloaden van een bestand of naar de Systeemrecorder in OpenQuatt, want het zijpaneel haalt de data zelf live op. Noem deze tip NIET als het huidige venster al ruim genoeg is voor het antwoord.
-* BELANGRIJK OVER ONDERHOUDSCYCLI: De velden hp1Failures en hp2Failures bevatten zowel echte storingen als normale onderhoudscycli van de buitenunit, zoals "Compressor oil return" (olieretour na langdurig laaglast) en "Defrost" (ontdooien). Classificeer olieretour en ontdooien NOOIT als storing, fout of hardwareprobleem, maar leg ze uit als normaal, gezond onderhoud van de warmtepomp.
+* STRIKTE REGEL OVER OIL RETURN & DEFROST: Noem "Compressor oil return" of "Defrost" UITSLUITEND wanneer deze exacte tekst of vlag aantoonbaar voorkomt in hp1Failures, hp2Failures, hp1Defrost of hp2Defrost in het logbestand. Gebruik oil return of defrost NOOIT als speculatieve dooddoener om ander pendel- of schakelgedrag goed te praten. Wanneer dit wél aantoonbaar in hp1Failures/hp2Failures staat, leg dan uit dat de buitenunit-firmware deze normale onderhoudscyclus technisch onder het failure-register rapporteert (dus geen echte storing), maar beweer NOOIT dat dit zo in de gebruikersdocumentatie staat.
 * Configuratieveld installationTopology "single" of "duo" geeft aan of deze Quatt warmtepomp 1 of 2 buitenunits (ODU's) heeft.
 * Het logbestand gebruikt 'device-psram-delta-json-v1': de array 'columns' bevat de kolomnamen op index 0..N, 'initial' bevat de startwaarden op t=0, en elke stap in 'samples' bevat [offset_s, [[kolom_index, nieuwe_waarde], ...]] waarbij ongewijzigde kolommen hun vorige waarde behouden.
 
@@ -642,6 +642,7 @@ STRIKTE GEBRUIKERSCONTEXT:
 };
 
 export { backend_index_default as default };
+
 
 
 
