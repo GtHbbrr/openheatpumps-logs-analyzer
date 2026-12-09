@@ -34,3 +34,7 @@ Publieke eerstelijns AI-diagnosetool en zelfhulpschil voor **[OpenQuatt](https:/
    ```
 3. Wijzigingen op `main` worden automatisch uitgerold naar Cloudflare Pages / Workers.
 
+
+## Quatt (CiC) Live Dashboard & OpenRoosje (Update)
+- **Live CiC-koppeling (/quatt):** Leest via de browser-extensie lokaal /beta/feed/data.json uit en toont live vermogen, COP, flow, Power House-simulatie en V1/V1.5 compressorstanden in de OpenQuatt-interface.
+- **OpenRoosje AI-assistent:** Beantwoordt vragen op basis van live CiC-meetreeksen en de officiële Quatt HeatPump gebruikershandleiding (ackend/quatt-cic-docs.js), met blijvende snelkeuzeknoppen en deelbare links (7 dagen geldig).
