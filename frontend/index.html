@@ -2128,6 +2128,13 @@ function parseMarkdown(tekst) {
                 
             `;
             document.body.insertBefore(bar, document.body.firstChild);
+            const verBar = document.createElement('div');
+            verBar.id = 'oq-embed-version-bar';
+            verBar.className = 'bg-gray-950/90 border-b border-gray-900 px-3 py-0.5 text-[10px] text-gray-500 flex justify-between items-center select-none';
+            const extV = new URLSearchParams(window.location.search).get('ext_v');
+            const appV = (document.body.innerText.match(/v\d+\.\d+\.\d+/) || ['v0.25.0'])[0];
+            verBar.innerHTML = `<span>OpenHeatPumps Logs Analyzer ${appV}</span><span>${extV ? 'Browser extensie v' + extV : 'Web / Bookmarklet'}</span>`;
+            bar.insertAdjacentElement('afterend', verBar);
 
             window.addEventListener('message', async (event) => {
                 const msg = event.data;
@@ -2141,6 +2148,33 @@ function parseMarkdown(tekst) {
                             if (msg.userProfile.cv_ketel && el('cv_ketel')) el('cv_ketel').value = msg.userProfile.cv_ketel;
                             if (msg.userProfile.thermostaat && el('thermostaat')) el('thermostaat').value = msg.userProfile.thermostaat;
                         }
+                        const rawSamples = Array.isArray(msg.logData.samples) ? msg.logData.samples : [];
+                        const reqMins = Number(msg.requestedMinutes ?? 15);
+                        const cols = Array.isArray(msg.logData.columns) ? msg.logData.columns : [];
+                        const uIdx = cols.indexOf('uptimeMs');
+                        const ivS = Number(msg.logData.recording?.interval_s) || 10;
+                        let actualMins = 0;
+                        if (rawSamples.length > 1) {
+                            let curU = (Array.isArray(msg.logData.initial) && uIdx !== -1) ? Number(msg.logData.initial.find(p => Number(p[0]) === uIdx)?.[1]) : NaN;
+                            const times = rawSamples.map((s, idx) => {
+                                const ch = (uIdx !== -1 && Array.isArray(s[1])) ? s[1].find(p => Number(p[0]) === uIdx) : null;
+                                if (ch) curU = Number(ch[1]);
+                                return !isNaN(curU) ? curU / 1000 : idx * ivS;
+                            });
+                            const lastS = times[times.length - 1];
+                            let startIdx = 0;
+                            if (reqMins > 0) {
+                                startIdx = Math.max(0, times.findIndex(t => t >= lastS - reqMins * 60));
+                                if (startIdx > 0) {
+                                    const st = new Map((msg.logData.initial || []).map(([k, v]) => [Number(k), v]));
+                                    for (let k = 0; k < startIdx; k++) (rawSamples[k][1] || []).forEach(([col, val]) => st.set(Number(col), val));
+                                    msg.logData = Object.assign({}, msg.logData, { initial: Array.from(st.entries()), samples: rawSamples.slice(startIdx) });
+                                }
+                            }
+                            actualMins = Math.max(1, Math.round((lastS - times[startIdx]) / 60));
+                        }
+                        msg._actualMins = actualMins;
+                        msg._reqMins = reqMins;
                         const virtueelBestand = new File([JSON.stringify(msg.logData)], 'openquatt-live.oqdebug.json', { type: 'application/json' });
                         await laadBestand(virtueelBestand);
                         document.querySelectorAll('.border-dashed, #quick-scan-box, #btn-diagnose, #context-scroller').forEach(node => node.classList.add('hidden')); const qs = el('teaser-status-label')?.closest('.bg-gray-900, .bg-gray-950'); if (qs) qs.classList.add('hidden');
@@ -2204,7 +2238,8 @@ if (false) {
                         const mins = Math.round((sampleCount * intervalS) / 60);
                         const statusEl = document.getElementById('oq-embed-status');
                         if (statusEl) {
-                            statusEl.textContent = `✅ ${mins > 0 ? mins + ' min • ' : ''}${sampleCount} samples`;
+                            const shortNote = (msg._reqMins > 0 && msg._actualMins > 0 && msg._actualMins < msg._reqMins - 1) ? ` (${msg._actualMins}m)` : '';
+                            statusEl.textContent = `✅ ${sampleCount} samples${shortNote}`;
                             statusEl.className = 'text-green-400 bg-green-950/50 border border-green-800 px-2 py-0.5 rounded';
                         }
                     } catch (e) {
