@@ -6717,7 +6717,8 @@
     setNumber("HP1 - Outside temperature", tOut, "°C");
     setNumber("HP1 - Water in temperature", Number(hp1.temperatureWaterIn ?? 0), "°C");
     setNumber("HP1 - Water out temperature", Number(hp1.temperatureWaterOut ?? 0), "°C");
-    setEntity("text_sensor", "HP1 - Working Mode Label", { value: pOut1 > 50 ? "Verwarmen (CiC)" : "Stand-by (CiC)", state: pOut1 > 50 ? "Verwarmen (CiC)" : "Stand-by (CiC)" });
+    setText("text_sensor", "HP1 - Working Mode Label", pOut1 > 50 ? "Heating" : "Standby");
+    setText("text_sensor", "OpenQuatt Installation Topology", isDuo ? "duo" : "single");
 
     if (isDuo) {
       setNumber("HP2 - Heat Power", pOut2, "W");
@@ -6728,6 +6729,7 @@
       setNumber("HP2 - Outside temperature", Number(hp2.temperatureOutside ?? tOut), "°C");
       setNumber("HP2 - Water in temperature", Number(hp2.temperatureWaterIn ?? 0), "°C");
       setNumber("HP2 - Water out temperature", Number(hp2.temperatureWaterOut ?? 0), "°C");
+      setText("text_sensor", "HP2 - Working Mode Label", pOut2 > 50 ? "Heating" : "Standby");
     }
 
     setNumber("Total Heat Power", totHeat, "W");
@@ -6768,5 +6770,6 @@
     }, 1600);
   }
 }());
+
 
 
