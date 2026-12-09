@@ -6674,18 +6674,15 @@
   updateSummary();
   installFetchMock();
   const isCicLiveMode = new URL(window.location.href).searchParams.get("mode") === "cic";
+  let lastCicFeed = null;
 
   window.applyLiveCicFeed = function (d) {
     if (!d || typeof d !== "object") return;
+    lastCicFeed = d;
     const isDuo = Boolean(d.hp2 && typeof d.hp2 === "object");
     if ((isDuo ? "duo" : "single") !== state.installation) {
       setInstallationMode(isDuo ? "duo" : "single");
     }
-
-    const setAnyText = (name, val) => {
-      setText("text_sensor", name, val);
-      setSensorText(name, val);
-    };
 
     const hp1 = d.hp1 || {};
     const hp2 = d.hp2 || {};
@@ -6712,7 +6709,15 @@
     const tSet = Number(therm.otFtRoomSetpoint ?? 0);
     const flow = Number(qc.flowRateFiltered ?? 0);
 
-    setAnyText("OpenQuatt Installation Topology", isDuo ? "duo" : "single");
+    setText("text_sensor", "OpenQuatt Installation Topology", isDuo ? "duo" : "single");
+    setText("text_sensor", "Control Mode (Label)", "CiC (Live)");
+    setText("text_sensor", "Flow Mode", "CiC");
+
+    // Reset OpenQuatt Power House velden zodat er geen neppe demowaarden blijven staan
+    setNumber("Strategy requested power", totHeat, "W");
+    setNumber("Power House \u2013 P_house", 0, "W");
+    setNumber("Power House \u2013 P_req", 0, "W");
+    setNumber("HP capacity (W)", 0, "W");
 
     setNumber("HP1 - Heat Power", pOut1, "W");
     setNumber("HP1 - Power Input", pIn1, "W");
@@ -6723,8 +6728,8 @@
     setNumber("HP1 - Outside temperature", tOut, "°C");
     setNumber("HP1 - Water in temperature", Number(hp1.temperatureWaterIn ?? 0), "°C");
     setNumber("HP1 - Water out temperature", Number(hp1.temperatureWaterOut ?? 0), "°C");
-    setAnyText("HP1 - Working Mode Label", pOut1 > 50 ? "Heating" : "Standby");
-    setAnyText("HP1 - Active Failures List", "None");
+    setText("text_sensor", "HP1 - Working Mode Label", pOut1 > 50 ? "Heating" : "Standby");
+    setText("text_sensor", "HP1 - Active Failures List", "None");
     setBinary("HP1 - Defrost", false);
 
     if (isDuo) {
@@ -6737,8 +6742,8 @@
       setNumber("HP2 - Outside temperature", Number(hp2.temperatureOutside ?? tOut), "°C");
       setNumber("HP2 - Water in temperature", Number(hp2.temperatureWaterIn ?? 0), "°C");
       setNumber("HP2 - Water out temperature", Number(hp2.temperatureWaterOut ?? 0), "°C");
-      setAnyText("HP2 - Working Mode Label", pOut2 > 50 ? "Heating" : "Standby");
-      setAnyText("HP2 - Active Failures List", "None");
+      setText("text_sensor", "HP2 - Working Mode Label", pOut2 > 50 ? "Heating" : "Standby");
+      setText("text_sensor", "HP2 - Active Failures List", "None");
       setBinary("HP2 - Defrost", false);
     }
 
@@ -6746,6 +6751,7 @@
     setNumber("Total Power Input", totIn, "W");
     setNumber("Heating Power Input", totIn, "W");
     setNumber("Total COP", totCop, "");
+    setNumber("System Heat Power", totHeat, "W");
     setNumber("Water Supply Temp (Selected)", tSupply, "°C");
     setNumber("Water Supply Temp", tSupply, "°C");
     setNumber("Outside Temperature (Selected)", tOut, "°C");
@@ -6760,10 +6766,10 @@
     setNumber("CIC - Room setpoint", tSet, "°C");
     setNumber("CIC - Room temperature", tRoom, "°C");
     setNumber("CIC - Flowrate (filtered)", flow, "L/h");
-    setEntity("binary_sensor", "CIC - JSON Feed OK", { value: true, state: "ON" });
-    setEntity("binary_sensor", "CIC - CH enabled", { value: Boolean(therm.otFtChEnabled), state: therm.otFtChEnabled ? "ON" : "OFF" });
-    setEntity("binary_sensor", "OTB - Flame On", { value: Boolean(boiler.otFbFlameOn), state: boiler.otFbFlameOn ? "ON" : "OFF" });
-    setEntity("binary_sensor", "Boiler active", { value: Boolean(boiler.otFbFlameOn), state: boiler.otFbFlameOn ? "ON" : "OFF" });
+    setBinary("CIC - JSON Feed OK", true);
+    setBinary("CIC - CH enabled", Boolean(therm.otFtChEnabled));
+    setBinary("OTB - Flame On", Boolean(boiler.otFbFlameOn));
+    setBinary("Boiler active", Boolean(boiler.otFbFlameOn));
 
     notifyMockUpdated();
   };
@@ -6774,13 +6780,12 @@
     }
   });
 
-  if (!isCicLiveMode) {
+  if (isCicLiveMode) {
+    setInstallationMode("single");
+    window.setInterval(() => { if (lastCicFeed) window.applyLiveCicFeed(lastCicFeed); }, 1500);
+  } else {
     window.setInterval(() => {
       stepSimulation();
     }, 1600);
   }
 }());
-
-
-
-
