@@ -55,11 +55,21 @@
 (function() {
   if (new URL(window.location.href).searchParams.get('mode') !== 'cic') return;
   const cleanCicUi = () => {
-    document.querySelectorAll('span, div, small').forEach(el => {
-      if (el.children.length === 0 && el.textContent.trim() === 'Preview') {
-        el.textContent = 'Live Demo — Ontdek jouw Quatt met OpenQuatt & OpenRoosje';
+    const brandSvg = document.querySelector('header svg, [class*="brand"] svg, svg');
+    if (brandSvg && !document.getElementById('oq-cic-demo-banner')) {
+      const logoBox = brandSvg.parentElement;
+      if (logoBox && logoBox.parentElement) {
+        const row = document.createElement('div');
+        row.id = 'oq-cic-demo-banner';
+        row.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;gap:14px;';
+        logoBox.parentElement.insertBefore(row, logoBox);
+        row.appendChild(logoBox);
+        const tag = document.createElement('span');
+        tag.textContent = '✨ Live Demo — Ervaar jouw Quatt met OpenQuatt & OpenRoosje';
+        tag.style.cssText = 'background:rgba(249,115,22,0.16);border:1px solid rgba(249,115,22,0.45);color:#fdba74;padding:6px 12px;border-radius:9999px;font-size:13px;font-weight:600;';
+        row.appendChild(tag);
       }
-    });
+    }
     document.querySelectorAll('p, span, div').forEach(el => {
       if (el.children.length === 0 && el.textContent.includes('Stel je OpenQuatt in, volg live')) {
         el.textContent = 'Volg live de metingen van je Quatt CiC en analyseer de werking met OpenRoosje.';
