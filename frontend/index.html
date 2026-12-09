@@ -19,7 +19,7 @@
             <div class="max-w-6xl mx-auto flex justify-between items-center">
                 <h1 class="text-xl font-bold text-orange-500 tracking-wide">OpenHeatPumps <span class="text-xs text-gray-400 font-normal">AI Analytics</span></h1>
                 <div class="flex items-center space-x-3">
-                    <span class="bg-orange-950 text-orange-400 border border-orange-800 text-xs px-2 py-1 rounded">OpenQuatt debug logs analyzer v0.25.0</span>
+                    <span class="bg-orange-950 text-orange-400 border border-orange-800 text-xs px-2 py-1 rounded">OpenQuatt debug logs analyzer v0.26.0</span>
                 </div>
             </div>
 
@@ -2132,7 +2132,7 @@ function parseMarkdown(tekst) {
             verBar.id = 'oq-embed-version-bar';
             verBar.className = 'flex-shrink-0 w-full bg-gray-950 border-b border-gray-900 text-gray-500 flex justify-between items-center select-none'; verBar.style.cssText = 'font-size: 10px; line-height: 1.2; padding: 3px 12px;';
             const extV = new URLSearchParams(window.location.search).get('ext_v');
-            const appV = (document.body.innerText.match(/v\d+\.\d+\.\d+/) || ['v0.25.0'])[0];
+            const appV = (document.body.innerText.match(/v\d+\.\d+\.\d+/) || ['v0.26.0'])[0];
             verBar.innerHTML = `<span>OpenHeatPumps Logs Analyzer ${appV}</span><span>${extV ? 'Browser extensie v' + extV : 'Web / Bookmarklet'}</span>`;
             document.body.classList.remove('justify-between'); document.body.classList.add('justify-start'); bar.insertAdjacentElement('afterend', verBar);
 
@@ -2750,6 +2750,7 @@ if (false) {
     </script>
   </body>
 </html>
+
 
 
 
