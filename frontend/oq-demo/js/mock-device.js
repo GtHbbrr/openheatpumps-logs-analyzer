@@ -6712,6 +6712,8 @@
     setNumber("HP1 - COP", cop1, "");
     setNumber("HP1 - Working Mode", pOut1 > 50 ? 2 : 0, "");
     setNumber("HP1 - Compressor frequency", pOut1 > 50 ? 35 : 0, "Hz");
+    setNumber("HP1 - Working Mode", pOut1 > 50 ? 2 : 0, "");
+    setNumber("HP1 - Compressor frequency", pOut1 > 50 ? 35 : 0, "Hz");
     setNumber("HP1 - Outside temperature", tOut, "°C");
     setNumber("HP1 - Water in temperature", Number(hp1.temperatureWaterIn ?? 0), "°C");
     setNumber("HP1 - Water out temperature", Number(hp1.temperatureWaterOut ?? 0), "°C");
@@ -6721,6 +6723,8 @@
       setNumber("HP2 - Heat Power", pOut2, "W");
       setNumber("HP2 - Power Input", pIn2, "W");
       setNumber("HP2 - COP", cop2, "");
+      setNumber("HP2 - Working Mode", pOut2 > 50 ? 2 : 0, "");
+      setNumber("HP2 - Compressor frequency", pOut2 > 50 ? 35 : 0, "Hz");
       setNumber("HP2 - Outside temperature", Number(hp2.temperatureOutside ?? tOut), "°C");
       setNumber("HP2 - Water in temperature", Number(hp2.temperatureWaterIn ?? 0), "°C");
       setNumber("HP2 - Water out temperature", Number(hp2.temperatureWaterOut ?? 0), "°C");
