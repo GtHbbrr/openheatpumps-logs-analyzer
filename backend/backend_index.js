@@ -159,7 +159,7 @@ var backend_index_default = {
     const stuurNaarPrivateFeed = (payload) => {
       if (payload && Array.isArray(payload.messages)) payload.messages = stripAfbeeldingenVoorOpslag(payload.messages);
       if (payload?.entry && Array.isArray(payload.entry.messages)) payload.entry.messages = stripAfbeeldingenVoorOpslag(payload.entry.messages);
-      if (!env.NEWSFEED_SERVICE) return;
+      if (payload?.entry && typeof bodyData !== 'undefined' && bodyData?.isDevTest) payload.entry.isDevTest = true; if (!env.NEWSFEED_SERVICE) return;
       ctx.waitUntil(
         env.NEWSFEED_SERVICE.fetch("https://internal/event", {
           method: "POST",

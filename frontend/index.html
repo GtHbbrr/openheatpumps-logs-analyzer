@@ -1311,7 +1311,7 @@ function parseMarkdown(tekst) {
                     method: 'POST', 
                     headers: { 'Content-Type': 'application/json' }, 
                     body: JSON.stringify({ 
-                        userProfile: profile, 
+                        userProfile: profile, isDevTest: localStorage.getItem('oq_is_dev_test') === '1', 
                         logData: activeLogData, 
                         messages: chatHistory,
                         preferredModel: null, systemMode: activeLogData?.source === 'quatt_cic' ? 'quatt_cic' : 'openquatt'
@@ -1466,7 +1466,7 @@ document.addEventListener('click', (e) => {
                     method: 'POST', 
                     headers: { 'Content-Type': 'application/json' }, 
                     body: JSON.stringify({ 
-                        userProfile: profile, 
+                        userProfile: profile, isDevTest: localStorage.getItem('oq_is_dev_test') === '1', 
                         logData: activeLogData, 
                         messages: chatHistory,
                         preferredModel: activeSessionModel, systemMode: activeLogData?.source === 'quatt_cic' ? 'quatt_cic' : 'openquatt'
@@ -1609,7 +1609,7 @@ document.addEventListener('click', (e) => {
                 const res = await fetch(`${WORKER_URL}/share`, {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ userProfile: profile, logData: activeLogData, chatHistory, model: activeSessionModel })
+                    body: JSON.stringify({ userProfile: profile, isDevTest: localStorage.getItem('oq_is_dev_test') === '1', isDevTest: localStorage.getItem('oq_is_dev_test') === '1', logData: activeLogData, chatHistory, model: activeSessionModel })
                 });
                 const data = await res.json();
                 if (data.status === "success" && data.id) {
