@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="nl">
 <head>
     <script>if (new URLSearchParams(location.search).get('ignore_me') === '1') { localStorage.setItem('umami.disabled', '1'); }
@@ -2157,6 +2157,31 @@ document.addEventListener('click', (e) => {
             const appV = (document.body.innerText.match(/v\d+\.\d+\.\d+/) || ['v0.26.0'])[0];
             verBar.innerHTML = `<span>OpenHeatPumps Logs Analyzer ${appV}</span><span>${extV ? 'Browser extensie v' + extV : 'Web / Bookmarklet'}</span>`;
             document.body.classList.remove('justify-between'); document.body.classList.add('justify-start'); bar.insertAdjacentElement('afterend', verBar);
+            if (extV) {
+                const isOuder = (v, min) => {
+                    const a = v.split('.').map(Number), b = min.split('.').map(Number);
+                    for (let i = 0; i < 3; i++) { if ((a[i]||0) < (b[i]||0)) return true; if ((a[i]||0) > (b[i]||0)) return false; }
+                    return false;
+                };
+                if (isOuder(extV, '0.3.11')) {
+                    const upd = document.createElement('div');
+                    upd.className = 'flex-shrink-0 w-full bg-orange-950/80 border-b border-orange-500/40 text-orange-200 px-3 py-2 text-xs';
+                    upd.innerHTML = `
+                        <div class="flex items-center justify-between gap-2">
+                            <span>⚠️ Extensie <strong>v0.3.11</strong> beschikbaar (nu v${extV})</span>
+                            <a href="./openquatt-ai-extension.zip" download="openquatt-ai-extension.zip" class="bg-orange-500 hover:bg-orange-400 text-gray-950 font-bold px-2 py-0.5 rounded whitespace-nowrap no-underline">Download zip</a>
+                        </div>
+                        <details class="mt-1 text-orange-200/80 cursor-pointer">
+                            <summary class="hover:text-orange-100 select-none">Hoe update ik? (10 sec)</summary>
+                            <ol class="list-decimal ml-4 mt-1 space-y-0.5 text-[11px]">
+                                <li>Pak het nieuwe zip-bestand uit (overschrijf je oude map).</li>
+                                <li>Open <code>chrome://extensions</code> in een nieuw tabblad.</li>
+                                <li>Klik op het <strong>ververs-icoon (↻)</strong> bij OpenQuatt AI en herlaad deze pagina.</li>
+                            </ol>
+                        </details>`;
+                    verBar.insertAdjacentElement('afterend', upd);
+                }
+            }
 
             window.addEventListener('message', async (event) => {
                 const msg = event.data;
