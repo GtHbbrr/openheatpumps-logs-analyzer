@@ -2255,7 +2255,7 @@ if (outBox && !document.getElementById('oq-cf-welcome')) {
   const welcomeDiv = document.createElement('div');
   welcomeDiv.id = 'oq-cf-welcome';
   welcomeDiv.className = 'flex flex-col items-center justify-center py-5 px-3 text-center space-y-3 border-b border-gray-800/80 mb-3';
-  welcomeDiv.innerHTML = `<img src="./OpenRoosje.jfif" alt="OpenRoosje" class="w-20 h-20 rounded-full object-cover shadow-lg border-2 border-orange-500/60"><div><h2 class="text-base font-bold text-white">Hallo, ik ben OpenRoosje,</h2><p class="text-xs text-gray-400">Waarmee kan ik je vandaag helpen?</p></div><div id="oq-cf-cards" class="w-full max-w-xs space-y-2 text-left"></div>`;
+  welcomeDiv.innerHTML = `<div class="w-11 h-11 rounded-2xl bg-orange-600 flex items-center justify-center text-xl shadow">🔥</div><div><h2 class="text-base font-bold text-white">${new Date().getHours() < 12 ? 'Goedemorgen.' : (new Date().getHours() < 18 ? 'Goedemiddag.' : 'Goedenavond.')}</h2><p class="text-xs text-gray-400">Waarmee kan ik je vandaag helpen?</p></div><div id="oq-cf-cards" class="w-full max-w-xs space-y-2 text-left"></div>`;
   outBox.prepend(welcomeDiv);
   const cards = document.getElementById('oq-cf-cards');
   const cardList = isCicEmbed ? [
