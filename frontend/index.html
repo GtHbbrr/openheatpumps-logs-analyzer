@@ -2169,17 +2169,17 @@ document.addEventListener('click', (e) => {
                     upd.innerHTML = `
                         <div class="flex flex-wrap items-center gap-3">
                             <span>⚠️ Extensie <strong>v0.3.11</strong> beschikbaar (nu v${extV})</span>
-                            <a href="./openquatt-ai-extension.zip" download="openquatt-ai-extension.zip" style="background:#f97316; color:#030712; padding:3px 10px; border-radius:6px; font-weight:700; text-decoration:none; display:inline-block;">⬇ Download zip</a>
+                            <a href="./openquatt-ai-extension.zip" download="openquatt-ai-extension.zip" onclick="window.oqTrackUmami?.('ext_update_zip_klik', { bron: 'knop' })" style="background:#f97316; color:#030712; padding:3px 10px; border-radius:6px; font-weight:700; text-decoration:none; display:inline-block;">⬇ Download zip</a>
                         </div>
                         <details class="mt-1 text-orange-200/80 cursor-pointer">
-                            <summary class="hover:text-orange-100 select-none">Hoe update ik? (10 sec)</summary>
+                            <summary onclick="if(!this.parentElement.open) window.oqTrackUmami?.('ext_update_uitleg_open')" class="hover:text-orange-100 select-none">Hoe update ik? (10 sec)</summary>
                             <ol class="list-decimal ml-4 mt-1 space-y-0.5 text-[11px]">
                                 <li><a href="./openquatt-ai-extension.zip" download="openquatt-ai-extension.zip" style="color:#fb923c; text-decoration:underline; font-weight:600;">Download</a> en pak het nieuwe zip-bestand uit (overschrijf je oude map).</li>
                                 <li>Open <a href="chrome://extensions" onclick="event.preventDefault(); navigator.clipboard?.writeText('chrome://extensions'); this.textContent='✓ chrome://extensions gekopieerd (plak in nieuw tabblad)';" style="color:#fb923c; text-decoration:underline; font-weight:600;" title="Klik om te kopiëren">chrome://extensions</a> in een nieuw tabblad.</li>
                                 <li>Klik op het <strong>ververs-icoon (↻)</strong> bij OpenQuatt AI en <a href="#" onclick="event.preventDefault(); try { window.top.location.reload(); } catch(e) { window.location.reload(); }" style="color:#fb923c; text-decoration:underline; font-weight:600;">herlaad deze pagina</a>.</li>
                             </ol>
                         </details>`;
-                    verBar.insertAdjacentElement('afterend', upd);
+                    verBar.insertAdjacentElement('afterend', upd); setTimeout(() => window.oqTrackUmami?.('ext_update_melding_getoond', { huidige_versie: extV }), 1200);
                 }
             }
 
