@@ -2179,7 +2179,7 @@ document.addEventListener('click', (e) => {
                                 <li>Klik op het <strong>ververs-icoon (↻)</strong> bij OpenQuatt AI en <a href="#" onclick="event.preventDefault(); try { window.top.location.reload(); } catch(e) { window.location.reload(); }" style="color:#fb923c; text-decoration:underline; font-weight:600;">herlaad deze pagina</a>.</li>
                             </ol>
                         </details>`;
-                    verBar.insertAdjacentElement('afterend', upd); setTimeout(() => window.oqTrackUmami?.('ext_update_melding_getoond', { huidige_versie: extV }), 1200);
+                    verBar.insertAdjacentElement('afterend', upd); setTimeout(() => window.oqTrackUmami?.('ext_update_melding_getoond', { huidige_versie: extV }), 1200); setTimeout(() => window.oqTrackUmami?.('ext_update_melding_getoond', { huidige_versie: extV }), 1200);
                 }
             }
 
