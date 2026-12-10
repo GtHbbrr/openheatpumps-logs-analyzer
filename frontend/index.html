@@ -2700,7 +2700,7 @@ if (false) {
 
         window.oqTrackUmami = function (eventName, extraProps = {}) {
           if (localStorage.getItem('umami.disabled') === '1') return;
-          const payload = Object.assign({ user_story: userStory, app_versie: getAppVersie(), ext_versie: extVersie }, extraProps);
+          const payload = Object.assign({ user_story: userStory, app_versie: getAppVersie(), ext_versie: extVersie, dev_test: localStorage.getItem('oq_is_dev_test') === '1' }, extraProps);
           const send = () => { if (window.umami && typeof window.umami.track === 'function') window.umami.track(eventName, payload); };
           if (window.umami && typeof window.umami.track === 'function') send();
           else window.addEventListener('load', () => setTimeout(send, 800), { once: true });
