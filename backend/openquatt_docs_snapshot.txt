@@ -1,6 +1,26 @@
-[OpenQuatt docs snapshot | fw: v0.64.0 | fetched: 2026-12-10T14:34:29.303Z]
+[OpenQuatt docs snapshot | fw: v0.64.0 | fetched: 2026-12-11T15:21:25.080Z]
 
 ---OPEN ISSUES---
+
+issue #1074 (enhancement): [Feature] Klein verbruik gas op dag niet zichtbaar in Euro - Bij een zeer klein verbruik van gas (1,6 kWh) wordt dit niet omgerekend naar euro ( € 0,2457)
+
+issue #1074 (enhancement): [Feature] Klein verbruik gas op dag niet zichtbaar in Euro - <img width="1216" height="805" alt="kWh" src="https://github.com/user-attachments/assets/a6f459c7-5cfb-441e-85ec-09dc6ec06470" / <img width="1216" height="717" alt="Gas" src="https://github.com/user-attachments/assets/8d9104ea-3b86-4344-bbbb-cf2cc424e0c4" /
+
+issue #1074 (enhancement): [Feature] Klein verbruik gas op dag niet zichtbaar in Euro - 1,6 / 9,769 = 0,1638 m3 bij een gasprijs van € 1,50 is toch maar weer € 0,2457 tis geen wereld bedrag maar in grafiek is dan zichtbaar hoeveel gas er per uur verstookt is.
+
+issue #1074 (enhancement): [Feature] Klein verbruik gas op dag niet zichtbaar in Euro - - [ ] User-facing entities/configuratie veranderen - [ ] Runtime/control gedrag verandert mogelijk - [ ] Hardware, Modbus IO, actuator, safety, thermal, boiler, of flow gedrag wordt geraakt - [x] Ik weet het niet zeker
+
+issue #1072 (enhancement): [Feature] Teks in Engels ipv Nederlands - Bij onderbrekingen CV bijstook staat in onderstaande plaatje beneden een verklaring, deze is (in ieder geval op telefoon) in het Engels ipv Nederlans. In dit plaatje niet zichtbaar alleen bij bijstook ;-(
+
+issue #1072 (enhancement): [Feature] Teks in Engels ipv Nederlands - <img width="713" height="469" alt="CV Ketel" src="https://github.com/user-attachments/assets/e4569769-1814-4d9a-b737-2811018f593f" /
+
+issue #1072 (enhancement): [Feature] Teks in Engels ipv Nederlands - - [x] User-facing entities/configuratie veranderen - [ ] Runtime/control gedrag verandert mogelijk - [ ] Hardware, Modbus IO, actuator, safety, thermal, boiler, of flow gedrag wordt geraakt - [ ] Ik weet het niet zeker
+
+issue #1071 (enhancement): [Feature] In algemeen overzicht geleverd CV vermogen vermelden - Bij CV bedrijf (CM3 (en CM4) ) in onderstaande plaatje de rode text aan te vullen met het vermogen wat CV ketel op dat moment levert als aanvulling op het door HP geleverde vermogen en het totaal gevraagde vermogen.
+
+issue #1071 (enhancement): [Feature] In algemeen overzicht geleverd CV vermogen vermelden - <img width="476" height="302" alt="Verwarmen" src="https://github.com/user-attachments/assets/9b739acb-902d-45b3-8001-b8db08ff2f36" /
+
+issue #1071 (enhancement): [Feature] In algemeen overzicht geleverd CV vermogen vermelden - - [x] User-facing entities/configuratie veranderen - [ ] Runtime/control gedrag verandert mogelijk - [ ] Hardware, Modbus IO, actuator, safety, thermal, boiler, of flow gedrag wordt geraakt - [ ] Ik weet het niet zeker
 
 issue #1060: Onderzoek event-driven verwerking met wake_loop_isrsafe() voor OpenTherm (OTT/OTB) - Tijdens de discussie over upstream RMT-ondersteuning in [ESPHome #23245](https://github.com/esphome/esphome/pull/23245#issuecomment-7519755784) viel op dat ESPHome wake loop isrsafe() gebruikt om de main loop direct te notificeren na een RMT-interrupt. Deze API is al beschikbaar in onze huidige ESPHome 2026.11.1 ([implementatie](https://github.com/esphome/esphome/blob/2026.11.1/esphome/core/wake/wake freertos.cpp)). Onze eigen OTT- en OTB-drivers gebruiken deze nog niet.
 
@@ -372,7 +392,7 @@ issue #953 (enhancement): [Feature] gebruik de ODU aanvoertemperatuur als extra 
 
 issue #953 (enhancement): [Feature] gebruik de ODU aanvoertemperatuur als extra bron en of als fall back wanneer de flow/supply temperatuur sensor afwezig is - ### Impact - [x] User-facing entities/configuratie veranderen - [x] Runtime/control gedrag verandert mogelijk - [x] Hardware, Modbus IO, actuator, safety, thermal, boiler, of flow gedrag wordt geraakt - [ ] Ik weet het niet zeker
 
-issue #952: [Bug] Passive Power House learning keurt elke dag af door korte PT1000-uitvallers tijdens compressorbedrijf - De Passive Power House learning heeft na ruim anderhalve week nog maar één bruikbaar leerpunt, en dat is een legacy-record uit v0.56. Op v0.58.1 is de eerste volledige dag (9-11 18:01 → 10-11 18:01) wel opgeslagen, maar niet bruikbaar voor de fit:
+issue #952: [Bug] Passive Power House learning keurt elke dag af door korte PT1000-uitvallers tijdens compressorbedrijf - De Passive Power House learning heeft na ruim anderhalve week nog maar é��n bruikbaar leerpunt, en dat is een legacy-record uit v0.56. Op v0.58.1 is de eerste volledige dag (9-11 18:01 → 10-11 18:01) wel opgeslagen, maar niet bruikbaar voor de fit:
 
 issue #952: [Bug] Passive Power House learning keurt elke dag af door korte PT1000-uitvallers tijdens compressorbedrijf - heat coverage bp 9806, temperature coverage bp 9806, heat uncertainty mean w 1046, fit eligible false
 
@@ -502,7 +522,7 @@ issue #920: [Feature] Waarschuwing bij mogelijke ondervulling van het koudemidde
 
 issue #920: [Feature] Waarschuwing bij mogelijke ondervulling van het koudemiddelcircuit - Bereken elke minuut de mediaan van de geldige meetupdates. Een minuut is verdacht wanneer alle drie onderstaande signalen optreden:
 
-issue #920: [Feature] Waarschuwing bij mogelijke ondervulling van het koudemiddelcircuit - | Signaal | Voorgestelde startwaarde | |---|---| | Hoge oververhitting | ≥20 K | | Ver geopend expansieventiel | ≥90% van de bevestigde bruikbare slag | | Verminderde warmteafgifte | Minstens 25% én 500 W lager dan een passende gezonde referentie |
+issue #920: [Feature] Waarschuwing bij mogelijke ondervulling van het koudemiddelcircuit - | Signaal | Voorgestelde startwaarde | |---|---| | Hoge oververhitting | ≥20 K | | Ver geopend expansieventiel | ��90% van de bevestigde bruikbare slag | | Verminderde warmteafgifte | Minstens 25% én 500 W lager dan een passende gezonde referentie |
 
 issue #920: [Feature] Waarschuwing bij mogelijke ondervulling van het koudemiddelcircuit - - Interne verdenking: minimaal 8 verdachte minuten binnen 10 aaneengesloten geldige meetminuten. - Gebruikerswaarschuwing: minimaal 24 verdachte minuten binnen 30 aaneengesloten geldige meetminuten, inclusief de laatste 3 minuten. - Herstel: 30 aaneengesloten geldige meetminuten met oververhitting <12 K en warmteafgifte ≥90% van de passende referentie. Bewaar de gebeurtenis in de historie.
 
