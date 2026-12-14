@@ -1,6 +1,20 @@
-[OpenQuatt docs snapshot | fw: v0.66.0 | fetched: 2026-12-13T13:35:06.775Z]
+[OpenQuatt docs snapshot | fw: v0.66.0 | fetched: 2026-12-14T13:10:27.375Z]
 
 ---OPEN ISSUES---
+
+issue #1107: [Feature] Overzicht & melding van nieuwere ODU-firmwareversies (ter informatie) - ### Aanleiding / Probleem Wanneer een gebruiker is overgestapt op OpenQuatt (OQ), ontvangt de buitenunit (ODU) niet langer automatisch firmware-updates die normaal gesproken via de originele Quatt CiC worden gepusht. Omdat OQ zelf (nog) geen ODU-firmware kan flashen en dit ook risico's met zich meebrengt, blijven gebruikers onwetend over het feit dat hun ODU mogelijk achterloopt op de nieuwste firmware.
+
+issue #1107: [Feature] Overzicht & melding van nieuwere ODU-firmwareversies (ter informatie) - ### Gewenste oplossing Een informatieve functie binnen OpenQuatt waarmee gebruikers op de hoogte worden gebracht als er een nieuwere ODU-firmwareversie beschikbaar is voor hun specifieke type unit (V1, V1.5, V2).
+
+issue #1107: [Feature] Overzicht & melding van nieuwere ODU-firmwareversies (ter informatie) - Belangrijk uitgangspunt: Het doel is niet dat OpenQuatt deze update zelf uitvoert, maar puur dat de gebruiker een melding/indicatie krijgt in de UI. Op basis daarvan kan de gebruiker zelf de afweging maken om de originele CiC tijdelijk aan te sluiten om de ODU te laten updaten (of ervoor kiezen dit bewust niet te doen).
+
+issue #1107: [Feature] Overzicht & melding van nieuwere ODU-firmwareversies (ter informatie) - ### Technische invulling & Bekende FW-versies In aansluiting op issue #916 ( Add and show ODU firmware and EEPROM version numbers for each ODU ) zou OQ de uitgelezen ODU-versie kunnen vergelijken met een (al dan niet online/via OQ-releases bijgehouden) referentietabel.
+
+issue #1107: [Feature] Overzicht & melding van nieuwere ODU-firmwareversies (ter informatie) - Uit de community zijn op dit moment de volgende laatste/bekende versies en wijzigingen geïnventariseerd:
+
+issue #1107: [Feature] Overzicht & melding van nieuwere ODU-firmwareversies (ter informatie) - | ODU Type | Bekende laatste FW | Opmerkingen / Wijzigingen | | :--- | :--- | :--- | | V1 | 1.25 | Laatst bekende versie voor V1 | | V1.5 | 1.30 | Laatst bekende versie voor V1.5 | | V2 (origineel) | 1.34 | Versie zonder 20 compressorlevels | | V2 (update) | 2.01 | 20 compressorlevels + upgrade van 90Hz naar 110Hz | | V2 (laatste) | 2.02 | EEV-setting op mode 5 (strakkere superheat) + 2 aangepaste frequentielevels |
+
+issue #1107: [Feature] Overzicht & melding van nieuwere ODU-firmwareversies (ter informatie) - ### Voorstel voor weergave in de UI Toon bij de ODU-status (naast de huidige FW-versie) of deze up-to-date is, of dat er een nieuwere versie bekend is (bijv. "Update beschikbaar via CiC: v2.02" ). Voeg eventueel een korte toelichting of changelog-info toe, zodat gebruikers kunnen inschatten of het tijdelijk terugplaatsen van de CiC voor hun situatie zinvol is.
 
 issue #1087 (enhancement): [Feature] Op oudere pagina's worden getallen in Engelse notatie (Decimal point) gepresenteerd. - Op de wat oudere pagina's wordt op diverse plekken in getal notaties ipv een komma een punt gebruikt en ontbreekt de duizend separator.
 
