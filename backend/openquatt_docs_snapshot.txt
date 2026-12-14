@@ -1,4 +1,4 @@
-[OpenQuatt docs snapshot | fw: v0.66.0 | fetched: 2026-12-14T13:10:27.375Z]
+[OpenQuatt docs snapshot | fw: v0.66.0 | fetched: 2026-12-14T14:27:07.670Z]
 
 ---OPEN ISSUES---
 
