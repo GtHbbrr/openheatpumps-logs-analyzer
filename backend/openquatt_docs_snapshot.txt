@@ -1,6 +1,12 @@
-[OpenQuatt docs snapshot | fw: v0.66.0 | fetched: 2026-12-14T15:06:43.195Z]
+[OpenQuatt docs snapshot | fw: v0.66.0 | fetched: 2026-12-15T19:38:39.595Z]
 
 ---OPEN ISSUES---
+
+issue #1108 (bug): [Bug] COP verdwijnt bij inactiviteit - In de grafiek bij Verbruik Diagnose COP verdwijnt bij een inactieve Quatt het COP getal.
+
+issue #1108 (bug): [Bug] COP verdwijnt bij inactiviteit - Dat het gemiddelde COP wat in het geselecteerde venster (3u, 12u, 24u, etc) zichtbaar blijft.
+
+issue #1108 (bug): [Bug] COP verdwijnt bij inactiviteit - <img width="599" height="311" alt="Scherm­afbeelding 2026-12-14 om 17 21 46" src="https://github.com/user-attachments/assets/75161fdb-f07d-4230-bb16-852a50566019" /
 
 issue #1107: [Feature] Overzicht & melding van nieuwere ODU-firmwareversies (ter informatie) - ### Aanleiding / Probleem Wanneer een gebruiker is overgestapt op OpenQuatt (OQ), ontvangt de buitenunit (ODU) niet langer automatisch firmware-updates die normaal gesproken via de originele Quatt CiC worden gepusht. Omdat OQ zelf (nog) geen ODU-firmware kan flashen en dit ook risico's met zich meebrengt, blijven gebruikers onwetend over het feit of er voor hun ODU een nieuwere firmwareversie beschikbaar is.
 
