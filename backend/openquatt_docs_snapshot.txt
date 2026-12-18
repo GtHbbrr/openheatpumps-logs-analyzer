@@ -1,4 +1,4 @@
-[OpenQuatt docs snapshot | fw: v0.66.0 | fetched: 2026-12-17T06:04:43.990Z]
+[OpenQuatt docs snapshot | fw: v0.66.0 | fetched: 2026-12-18T05:35:01.240Z]
 
 ---OPEN ISSUES---
 
@@ -33,12 +33,6 @@ issue #1087 (enhancement): [Feature] Op oudere pagina's worden getallen in Engel
 issue #1087 (enhancement): [Feature] Op oudere pagina's worden getallen in Engelse notatie (Decimal point) gepresenteerd. - Tis niet nuttig maar wel zo netjes. Je ziet dat er iets niet klopt maar pas na even kijken zie je het. Ik voel me wel een beetje een zeur maar die moeten er ook zijn ;-)
 
 issue #1087 (enhancement): [Feature] Op oudere pagina's worden getallen in Engelse notatie (Decimal point) gepresenteerd. - - [x] User-facing entities/configuratie veranderen - [ ] Runtime/control gedrag verandert mogelijk - [ ] Hardware, Modbus IO, actuator, safety, thermal, boiler, of flow gedrag wordt geraakt - [ ] Ik weet het niet zeker
-
-issue #1072 (enhancement): [Feature] Teks in Engels ipv Nederlands - Bij onderbrekingen CV bijstook staat in onderstaande plaatje beneden een verklaring, deze is (in ieder geval op telefoon) in het Engels ipv Nederlans. In dit plaatje niet zichtbaar alleen bij bijstook ;-(
-
-issue #1072 (enhancement): [Feature] Teks in Engels ipv Nederlands - <img width="713" height="469" alt="CV Ketel" src="https://github.com/user-attachments/assets/e4569769-1814-4d9a-b737-2811018f593f" /
-
-issue #1072 (enhancement): [Feature] Teks in Engels ipv Nederlands - - [x] User-facing entities/configuratie veranderen - [ ] Runtime/control gedrag verandert mogelijk - [ ] Hardware, Modbus IO, actuator, safety, thermal, boiler, of flow gedrag wordt geraakt - [ ] Ik weet het niet zeker
 
 issue #1071 (enhancement): [Feature] In algemeen overzicht geleverd CV vermogen vermelden - Bij CV bedrijf (CM3 (en CM4) ) in onderstaande plaatje de rode text aan te vullen met het vermogen wat CV ketel op dat moment levert als aanvulling op het door HP geleverde vermogen en het totaal gevraagde vermogen.
 
