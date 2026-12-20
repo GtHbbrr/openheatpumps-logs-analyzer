@@ -1,6 +1,82 @@
-[OpenQuatt docs snapshot | fw: v0.67.0 | fetched: 2026-12-19T05:25:42.764Z]
+[OpenQuatt docs snapshot | fw: v0.67.0 | fetched: 2026-12-20T05:15:47.353Z]
 
 ---OPEN ISSUES---
+
+issue #1123 (enhancement): [Feature Request] SG Ready ondersteuning voor externe energiesturing (o.a. evcc) - Ik gebruik OpenQuatt voor het aansturen van mijn Quatt-warmtepomp en evcc als centraal Home Energy Management System (HEMS) voor het aansturen van mijn EV-lader en thuisbatterij.
+
+issue #1123 (enhancement): [Feature Request] SG Ready ondersteuning voor externe energiesturing (o.a. evcc) - Binnen mijn installatie bepaalt evcc wanneer het verstandig is om elektriciteit te verbruiken, op te slaan of terug te leveren. Hierbij wordt onder andere rekening gehouden met:
+
+issue #1123 (enhancement): [Feature Request] SG Ready ondersteuning voor externe energiesturing (o.a. evcc) - - Actuele opwek van zonnepanelen en beschikbare zonnestroom. - Actueel huishoudelijk energieverbruik. - Laadstatus en beschikbare capaciteit van de thuisbatterij. - Dynamische elektriciteitsprijzen. - Prioriteiten tussen verschillende energieverbruikers. - Beschikbare capaciteit van de netaansluiting.
+
+issue #1123 (enhancement): [Feature Request] SG Ready ondersteuning voor externe energiesturing (o.a. evcc) - De warmtepomp is een van de grootste elektriciteitsverbruikers in huis en tegelijkertijd een van de interessantste verbruikers om flexibel aan te sturen. Door op gunstige momenten iets meer te verwarmen, kan de thermische massa van de woning worden gebruikt als warmtebatterij.
+
+issue #1123 (enhancement): [Feature Request] SG Ready ondersteuning voor externe energiesturing (o.a. evcc) - Ik zou de warmtepomp daarom graag onderdeel maken van hetzelfde centrale energiemanagementsysteem.
+
+issue #1123 (enhancement): [Feature Request] SG Ready ondersteuning voor externe energiesturing (o.a. evcc) - Ik zie dat er binnen OpenQuatt wordt gewerkt aan zelfstandige prijsafhankelijke sturing. Dat lijkt me een waardevolle toevoeging voor gebruikers zonder centraal energiemanagementsysteem.
+
+issue #1123 (enhancement): [Feature Request] SG Ready ondersteuning voor externe energiesturing (o.a. evcc) - Voor gebruikers die al een HEMS hebben, ontstaat daarmee echter het risico op meerdere onafhankelijke regelkringen die ieder op basis van hun eigen informatie optimaliseren.
+
+issue #1123 (enhancement): [Feature Request] SG Ready ondersteuning voor externe energiesturing (o.a. evcc) - Mijn voorkeur gaat uit naar één centrale regisseur voor het energiemanagement, waarbij OpenQuatt verantwoordelijk blijft voor de optimale en veilige werking van de warmtepomp.
+
+issue #1123 (enhancement): [Feature Request] SG Ready ondersteuning voor externe energiesturing (o.a. evcc) - Het mogelijk maken om OpenQuatt via een eenvoudige, gestandaardiseerde interface extern te laten aansturen door een energiemanagementsysteem zoals evcc, op basis van de SG Ready-systematiek.
+
+issue #1123 (enhancement): [Feature Request] SG Ready ondersteuning voor externe energiesturing (o.a. evcc) - OpenQuatt hoeft hiermee geen kennis te hebben van de zonnepanelen, thuisbatterij, elektrische auto of elektriciteitsprijzen. Het ontvangt uitsluitend een gewenste bedrijfsmodus.
+
+issue #1123 (enhancement): [Feature Request] SG Ready ondersteuning voor externe energiesturing (o.a. evcc) - Ondersteuning voor de volgende bedrijfsmodi, geïnspireerd op de vier klassieke SG Ready-toestanden.
+
+issue #1123 (enhancement): [Feature Request] SG Ready ondersteuning voor externe energiesturing (o.a. evcc) - 🔵 Eco / Dim - Energieverbruik tijdelijk beperken of warmtevraag uitstellen binnen de ingestelde comfortgrenzen. 🟢 Normal - Reguliere werking volgens de bestaande OpenQuatt-regeling. 🟠 Boost - Extra verwarmen om beschikbare goedkope energie of zonnestroom thermisch op te slaan. 🔴 Force - Actief extra warmte produceren binnen de toegestane technische en thermische grenzen.
+
+issue #1123 (enhancement): [Feature Request] SG Ready ondersteuning voor externe energiesturing (o.a. evcc) - Voor een eerste implementatie zouden Eco, Normal en Boost wat mij betreft al voldoende zijn. Deze sluiten ook goed aan bij de bedrijfsmodi die evcc gebruikt voor warmtepompsturing.
+
+issue #1123 (enhancement): [Feature Request] SG Ready ondersteuning voor externe energiesturing (o.a. evcc) - De gebruiker kan binnen OpenQuatt bepalen hoeveel flexibiliteit de woning en installatie bieden.
+
+issue #1123 (enhancement): [Feature Request] SG Ready ondersteuning voor externe energiesturing (o.a. evcc) - Denk bijvoorbeeld aan de volgende instellingen: Eco-temperatuurcorrectie −0,5 °C Boost-temperatuurcorrectie +0,5 °C
+
+issue #1123 (enhancement): [Feature Request] SG Ready ondersteuning voor externe energiesturing (o.a. evcc) - De genoemde waarden zijn uitsluitend voorbeelden. OpenQuatt kan zelf bepalen welke regeltechnische aanpak het beste past bij de installatie.
+
+issue #1123 (enhancement): [Feature Request] SG Ready ondersteuning voor externe energiesturing (o.a. evcc) - Bij voorkeur wordt de functionaliteit beschikbaar gemaakt via een lokale softwarematige interface, zodat er geen fysieke SG Ready-relais of aanvullende hardware nodig zijn.
+
+issue #1123 (enhancement): [Feature Request] SG Ready ondersteuning voor externe energiesturing (o.a. evcc) - - ESPHome Select-entiteit. - Lokale HTTP/REST API. - MQTT.
+
+issue #1123 (enhancement): [Feature Request] SG Ready ondersteuning voor externe energiesturing (o.a. evcc) - Hiermee kan een extern energiemanagementsysteem de gewenste bedrijfsmodus doorgeven, zonder afhankelijk te zijn van de interne regeltechniek van OpenQuatt.
+
+issue #1123 (enhancement): [Feature Request] SG Ready ondersteuning voor externe energiesturing (o.a. evcc) - Om conflicterende regelkringen te voorkomen, zou het wenselijk zijn om expliciet te kunnen kiezen welke bron verantwoordelijk is voor de energiesturing.
+
+issue #1123 (enhancement): [Feature Request] SG Ready ondersteuning voor externe energiesturing (o.a. evcc) - Bijvoorbeeld: - Uit – reguliere OpenQuatt-werking. - Intern – zelfstandige prijsoptimalisatie door OpenQuatt. - Extern (SG Ready) – energiesturing door een extern HEMS.
+
+issue #1123 (enhancement): [Feature Request] SG Ready ondersteuning voor externe energiesturing (o.a. evcc) - Wanneer externe energiesturing actief is, wordt de interne prijsoptimalisatie uitgeschakeld. De bestaande verwarmingsregeling, comfortbewaking en beveiligingen blijven actief.
+
+issue #1123 (enhancement): [Feature Request] SG Ready ondersteuning voor externe energiesturing (o.a. evcc) - 5. Veiligheid en fallback Externe energiesturing moet altijd ondergeschikt blijven aan de technische beveiligingen van OpenQuatt.
+
+issue #1123 (enhancement): [Feature Request] SG Ready ondersteuning voor externe energiesturing (o.a. evcc) - Denk hierbij aan: - Behoud van vorstbeveiliging. - Respecteren van minimale compressorlooptijden en stilstandtijden. - Respecteren van defrostcycli. - Bewaking van maximale aanvoertemperaturen. - Bewaking van minimale en maximale comforttemperaturen. - Voorkomen van ongewenst pendelen. - Voorkomen dat een Boost-opdracht onbedoeld leidt tot extra gasverbruik door de cv-ketel. - Automatische terugkeer naar Normal bij het verlopen van een externe opdracht of communicatieverlies.
+
+issue #1123 (enhancement): [Feature Request] SG Ready ondersteuning voor externe energiesturing (o.a. evcc) - Een configureerbare geldigheidsduur van externe opdrachten zou hiervoor een eenvoudige oplossing kunnen zijn.
+
+issue #1123 (enhancement): [Feature Request] SG Ready ondersteuning voor externe energiesturing (o.a. evcc) - Het zou waardevol zijn om de volgende informatie beschikbaar te maken via de OpenQuatt-webinterface: - Externe energiesturing actief - actieve SG Ready-modus - Actieve temperatuurcorrectie
+
+issue #1123 (enhancement): [Feature Request] SG Ready ondersteuning voor externe energiesturing (o.a. evcc) - Stel dat de gewenste ruimtetemperatuur 20,5 °C bedraagt.
+
+issue #1123 (enhancement): [Feature Request] SG Ready ondersteuning voor externe energiesturing (o.a. evcc) - 06:00 Normale energieprijs Normal 20,5 °C 10:00 Zonnepanelen leveren overschot Boost 21,0 °C 12:00 Thuisbatterij vol, veel zonnestroom Boost 21,0 °C 15:00 Zonneproductie neemt af Normal 20,5 °C 17:00 Hoge elektriciteitsprijs en avondpiek Eco 20,0 °C 21:00 Elektriciteitsprijs daalt Normal 20,5 °C
+
+issue #1123 (enhancement): [Feature Request] SG Ready ondersteuning voor externe energiesturing (o.a. evcc) - De woning wordt overdag met relatief goedkope of zelf opgewekte energie voorverwarmd. Tijdens de dure avonduren kan vervolgens gebruik worden gemaakt van de eerder opgeslagen warmte.
+
+issue #1123 (enhancement): [Feature Request] SG Ready ondersteuning voor externe energiesturing (o.a. evcc) - Hiermee wordt de thermische capaciteit van de woning een integraal onderdeel van het energiemanagement, naast de elektrische thuisbatterij.
+
+issue #1123 (enhancement): [Feature Request] SG Ready ondersteuning voor externe energiesturing (o.a. evcc) - SG Ready biedt hiervoor een relatief eenvoudige en herkenbare systematiek.
+
+issue #1123 (enhancement): [Feature Request] SG Ready ondersteuning voor externe energiesturing (o.a. evcc) - - Generiek toepasbaar voor verschillende energiemanagementsystemen. - Beperkte complexiteit van de externe interface. - Geen noodzaak om prijs-, batterij- of PV-logica in OpenQuatt te dupliceren. - Volledig lokale aansturing mogelijk. - Geen directe externe aansturing van compressorfrequenties of andere laag-niveauparameters nodig. - Behoud van de autonomie van OpenQuatt op regeltechnisch gebied.
+
+issue #1123 (enhancement): [Feature Request] SG Ready ondersteuning voor externe energiesturing (o.a. evcc) - Om de ontwikkelinspanning voor een eerste versie beperkt te houden, zou wat mij betreft de volgende minimale implementatie al veel waarde toevoegen:
+
+issue #1123 (enhancement): [Feature Request] SG Ready ondersteuning voor externe energiesturing (o.a. evcc) - - [ ] Externe energiesturing in- en uitschakelen. - [ ] Ondersteuning voor Eco, Normal en Boost. - [ ] Eén lokaal uitleesbare en beschrijfbare entiteit voor de gewenste modus. - [ ] Configureerbare temperatuurcorrectie voor Eco en Boost. - [ ] Voorkomen van conflicten met interne prijssturing. - [ ] Automatische fallback naar Normal. - [ ] Behoud van alle bestaande beveiligingen. - [ ] Publiceren van de daadwerkelijk actieve modus.
+
+issue #1123 (enhancement): [Feature Request] SG Ready ondersteuning voor externe energiesturing (o.a. evcc) - Ik denk dat zelfstandige prijssturing en externe SG Ready-ondersteuning elkaar uitstekend kunnen aanvullen. Gebruikers zonder centraal energiemanagementsysteem profiteren van de intelligentie binnen OpenQuatt zelf, terwijl gebruikers met een bestaand HEMS de warmtepomp kunnen opnemen in hun integrale energiestrategie.
+
+issue #1123 (enhancement): [Feature Request] SG Ready ondersteuning voor externe energiesturing (o.a. evcc) - Het uitgangspunt is simpel: het HEMS bepaalt wanneer het energetisch interessant is om meer of minder te verwarmen. OpenQuatt bepaalt hoe dat zo efficiënt, comfortabel en veilig mogelijk gebeurt.
+
+issue #1123 (enhancement): [Feature Request] SG Ready ondersteuning voor externe energiesturing (o.a. evcc) - Ik ben benieuwd hoe jullie tegen een dergelijke uitbreiding aankijken en denk graag mee over de functionele invulling en het testen van een eventuele implementatie.
+
+issue #1123 (enhancement): [Feature Request] SG Ready ondersteuning voor externe energiesturing (o.a. evcc) - - [x] User-facing entities/configuratie veranderen - [x] Runtime/control gedrag verandert mogelijk - [ ] Hardware, Modbus IO, actuator, safety, thermal, boiler, of flow gedrag wordt geraakt - [ ] Ik weet het niet zeker
 
 issue #1108 (bug): [Bug] COP verdwijnt bij inactiviteit - In de grafiek bij Verbruik Diagnose COP verdwijnt bij een inactieve Quatt het COP getal.
 
@@ -14,7 +90,7 @@ issue #1107: [Feature] Overzicht & melding van nieuwere ODU-firmwareversies (ter
 
 issue #1107: [Feature] Overzicht & melding van nieuwere ODU-firmwareversies (ter informatie) - ### Aandachtspunt & Benodigd onderzoek Niet elke firmwareversie is geschikt voor elke ODU-hardware. Welke firmware beschikbaar en veilig is, hangt samen met het merk, de specifieke warmtepomp-uitvoering en de hardware-revisie: Voor zover nu bekend worden via de Quatt CiC momenteel alleen de Quatt V2-ODU's nog actief voorzien van de nieuwste firmware-updates ( 2.01 - 2.02 ). Voor de Quatt V1 en V1.5 lijken respectievelijk 1.25 en 1.30 de laatst bekende versies te zijn. Bij het zusterproject OpenAmber (zie ook [OpenAmber Analytics](https://openamber.nl/devices)) zijn in het veld onder andere 1.07 , 1.16 , 1.21 , 1.24 en 1.30 in omloop, verdeeld over verschillende warmtepomp-uitvoeringen zoals de Amber 65 , Amber 95 , Amber 120 en HP-S 95 .
 
-issue #1107: [Feature] Overzicht & melding van nieuwere ODU-firmwareversies (ter informatie) - Onderzoekspunt & Samenwerking met OpenAmber: Voordat een melding in OpenQuatt kan worden getoond, moet eerst verder worden onderzocht hoe de software (bijvoorbeeld via hardware-ID, merk-/modelherkenning of EEPROM-versie, zie ook #916) betrouwbaar kan vaststellen welke specifieke ODU-uitvoering is aangesloten en welk firmware-pad daarbij hoort. Bij OpenAmber wordt al gericht gekeken naar de relatie tussen Firmware en EEPROM-analyse per modeluitvoering ��� die inzichten kunnen waardevol zijn voor OpenQuatt om te voorkomen dat gebruikers onterecht een updatemelding krijgen.
+issue #1107: [Feature] Overzicht & melding van nieuwere ODU-firmwareversies (ter informatie) - Onderzoekspunt & Samenwerking met OpenAmber: Voordat een melding in OpenQuatt kan worden getoond, moet eerst verder worden onderzocht hoe de software (bijvoorbeeld via hardware-ID, merk-/modelherkenning of EEPROM-versie, zie ook #916) betrouwbaar kan vaststellen welke specifieke ODU-uitvoering is aangesloten en welk firmware-pad daarbij hoort. Bij OpenAmber wordt al gericht gekeken naar de relatie tussen Firmware en EEPROM-analyse per modeluitvoering — die inzichten kunnen waardevol zijn voor OpenQuatt om te voorkomen dat gebruikers onterecht een updatemelding krijgen.
 
 issue #1107: [Feature] Overzicht & melding van nieuwere ODU-firmwareversies (ter informatie) - ### Gewenste oplossing Een informatieve functie binnen OpenQuatt waarmee gebruikers op de hoogte worden gebracht als er — voor zover bekend voor hun specifieke ODU-uitvoering — een nieuwere firmwareversie beschikbaar is via de CiC.
 
@@ -110,7 +186,7 @@ issue #1008: [Feature] CiC JSON-feed uitval veroorzaakt onnodige systeemstops: v
 
 issue #1008: [Feature] CiC JSON-feed uitval veroorzaakt onnodige systeemstops: verzoek om bron-hold mechanisme - Voorgesteld verbeteringsmechanisme: 1. Bron-hold mechanisme: Verleng de wachttijd voor het vasthouden van de laatst bekende roomTemp en setpoint waarden van de CiC naar bijvoorbeeld 2 tot 5 minuten, mits de ODU-telemetrie bevestigt dat het systeem nog in een actieve, gezonde run zit. 2. Scheiding van belangen: Onderscheid maken tussen fysieke veiligheid (wat meestal wordt bewaakt en opgevangen door de failsafes in de ODU-firmware via de failure-list sensor in OpenQuatt) en bron-input uitval (die een tijdelijke hold van 2-5 minuten toestaat).
 
-issue #1008: [Feature] CiC JSON-feed uitval veroorzaakt onnodige systeemstops: verzoek om bron-hold mechanisme - Gerelateerde issues: �� Dit issue is complementair aan #953. Waar #953 voorstelt om de watertemperatuurmeting te bufferen/fallbacken naar de ODU, verzoekt dit issue om een fallback/hold-mechanisme voor de primaire regelinputs (roomTemp / setpoint) bij een CiC-feed uitval.
+issue #1008: [Feature] CiC JSON-feed uitval veroorzaakt onnodige systeemstops: verzoek om bron-hold mechanisme - Gerelateerde issues: • Dit issue is complementair aan #953. Waar #953 voorstelt om de watertemperatuurmeting te bufferen/fallbacken naar de ODU, verzoekt dit issue om een fallback/hold-mechanisme voor de primaire regelinputs (roomTemp / setpoint) bij een CiC-feed uitval.
 
 issue #1008: [Feature] CiC JSON-feed uitval veroorzaakt onnodige systeemstops: verzoek om bron-hold mechanisme - Bijlagen: • .oqdebug.json logbestand (uitval om ca 05:50) • Screenshot van Beslislog die de onnodige overgang naar CM98 illustreert.
 
