@@ -1,4 +1,4 @@
-[OpenQuatt docs snapshot | fw: v0.67.0 | fetched: 2026-12-21T05:52:12.454Z]
+[OpenQuatt docs snapshot | fw: v0.67.0 | fetched: 2026-12-23T06:13:08.827Z]
 
 ---OPEN ISSUES---
 
@@ -522,7 +522,7 @@ issue #932: [Bug] Controller blijft uren onbereikbaar bij een wifi-verbinding zo
 
 issue #932: [Bug] Controller blijft uren onbereikbaar bij een wifi-verbinding zonder verkeer: geen herverbinding, geen fallback-AP, geen reboot - Als de controller merkt dat het netwerk niet meer werkt terwijl de wifi nog verbonden is, zou hij dat zelf moeten herstellen. Bijvoorbeeld als de API-client "unresponsive" is, MQTT-ingress en usage telemetry blijven falen, of de gateway niet reageert. Mogelijke aanpak: 1. na een paar minuten de wifi actief verbreken en opnieuw verbinden, waarbij een ander zendpunt gekozen mag worden; 2. als dat niet helpt, na een langere grens (bijvoorbeeld 15–30 min) een gecontroleerde herstart.
 
-issue #932: [Bug] Controller blijft uren onbereikbaar bij een wifi-verbinding zonder verkeer: geen herverbinding, geen fallback-AP, geen reboot - De firmware heeft de signalen al: api.connection … is unresponsive en de opeenvolgende mqtt config -fouten. Alleen een vervolgactie ontbreekt.
+issue #932: [Bug] Controller blijft uren onbereikbaar bij een wifi-verbinding zonder verkeer: geen herverbinding, geen fallback-AP, geen reboot - De firmware heeft de signalen al: api.connection ��� is unresponsive en de opeenvolgende mqtt config -fouten. Alleen een vervolgactie ontbreekt.
 
 issue #932: [Bug] Controller blijft uren onbereikbaar bij een wifi-verbinding zonder verkeer: geen herverbinding, geen fallback-AP, geen reboot - Niet gericht te reproduceren. Het treedt op bij een mesh-netwerk met meerdere zendpunten onder één SSID, zodra de controller verbindt met een zendpunt (hier de versterker) dat geassocieerd blijft maar geen verkeer meer doorlaat. Hier gebeurt het meerdere keren per dag: 5× op 5-11, 4× op 6-11, en vandaag binnen 2 tot 6 minuten na enkele herstarts.
 
