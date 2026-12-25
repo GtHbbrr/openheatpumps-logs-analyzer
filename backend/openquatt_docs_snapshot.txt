@@ -1,6 +1,50 @@
-[OpenQuatt docs snapshot | fw: v0.67.0 | fetched: 2026-12-24T06:20:52.023Z]
+[OpenQuatt docs snapshot | fw: v0.67.0 | fetched: 2026-12-25T06:22:57.639Z]
 
 ---OPEN ISSUES---
+
+issue #1141: [Bug] Bij Duo naar Single blijft bijna altijd de niet-lead draaien, de draaiuren lopen uit elkaar - Mijn Duo staat op HP1 1210 h tegen HP2 721 h, en het verschil groeit nog: sinds 14 december kwam er bij HP1 ~174 h bij en bij HP2 ~59 h. De runtime lead (de unit met de minste draaiuren) is daarom al weken HP2.
+
+issue #1141: [Bug] Bij Duo naar Single blijft bijna altijd de niet-lead draaien, de draaiuren lopen uit elkaar - De runtime lead bepaalt alleen welke unit vanuit stilstand start, niet welke blijft draaien als Power House van twee naar één unit gaat. Daar beslist in de praktijk de minimale looptijd: de lead start als eerste, dus zijn minimale looptijd loopt als eerste af. Wil de dispatcher terug naar één unit, dan mag alleen de lead al stoppen en blijft de andere unit alleen draaien.
+
+issue #1141: [Bug] Bij Duo naar Single blijft bijna altijd de niet-lead draaien, de draaiuren lopen uit elkaar - Decision log 17-24 december: van Duo naar Single bleef 23 van de 25 keer HP1 over. In 21 gevallen viel de beslissing 4-35 s nadat de minimale looptijd (30 min) van HP2 was afgelopen, terwijl HP1 nog 1-21 s te gaan had. Bij koud weer draaide HP1 daarna uren alleen door:
+
+issue #1141: [Bug] Bij Duo naar Single blijft bijna altijd de niet-lead draaien, de draaiuren lopen uit elkaar - | Duo naar Single | HP1 daarna alleen | |---|---| | 17-12 17:07 | 22 h | | 18-12 21:15 | 14 h | | 19-12 18:19 | 10,3 h | | 20-12 23:47 | 5,9 h | | 21-12 16:42 | 19,7 h | | 22-12 16:32 | 5,7 h |
+
+issue #1141: [Bug] Bij Duo naar Single blijft bijna altijd de niet-lead draaien, de draaiuren lopen uit elkaar - Ook als beide units vrij mogen stoppen, bleef HP1 2 van de 3 keer over: de singlekeuze gaat eerst op het gemodelleerde stroomverbruik ( better candidate ) en "is de lead" is pas de allerlaatste tiebreak. Een paar watt modelverschil beslist dan, niet de draaiuren.
+
+issue #1141: [Bug] Bij Duo naar Single blijft bijna altijd de niet-lead draaien, de draaiuren lopen uit elkaar - Bij Duo naar Single blijft de runtime lead draaien als die vergelijkbare warmte en stroom geeft, met dezelfde marges die al gelden bij een start vanuit stilstand.
+
+issue #1141: [Bug] Bij Duo naar Single blijft bijna altijd de niet-lead draaien, de draaiuren lopen uit elkaar - 1. Duo, runtime lead = de unit die als eerste start. 2. Laat een run met twee units draaien tot de vraag naar één unit zakt, rond het einde van de minimale looptijd. 3. Decision log: topology change ... duo - single met de niet-lead als overblijver, kort na het verstrijken van de minimale looptijd van de lead.
+
+issue #1141: [Bug] Bij Duo naar Single blijft bijna altijd de niet-lead draaien, de draaiuren lopen uit elkaar - v0.64-v0.67 (fork, Power House-code op dit punt gelijk aan upstream); op dev ( bbac7d4b ) ongewijzigd.
+
+issue #1141: [Bug] Bij Duo naar Single blijft bijna altijd de niet-lead draaien, de draaiuren lopen uit elkaar - text 08:00:51 source start HP2 room demand (lead) 08:01:07 hp start confirmed HP2 08:01:21 source start HP1 better heat 08:01:42 hp start confirmed HP1 08:31:31 topology change HP1 better heat duo - single (HP2 vrij sinds 08:31:07, HP1 pas om 08:31:42) 08:31:31 source stop HP2 ph low load
+
+issue #1141: [Bug] Bij Duo naar Single blijft bijna altijd de niet-lead draaien, de draaiuren lopen uit elkaar - Bij mild weer wordt dit versterkt door issue #1140 (de tweede unit schakelt bij elke start bij), maar het staat daar los van: bij elke echte Duo-run kiest de minimale looptijd de overblijver. Een fix volgt als PR.
+
+issue #1140: [Bug] Duo schakelt bij elke start de tweede unit bij tijdens de aanloop van de eerste - Bij mild weer start Power House bij een Duo V1.5 vrijwel elke run met twee warmtepompen, terwijl de woning maar 1,3-1,5 kW vraagt. De runtime lead start op stand 1 (30 Hz); 20-35 seconden later schakelt de dispatcher met reden better heat de tweede unit bij. Beide draaien daarna de volledige minimale looptijd (30 min) op 30 Hz, samen ~4,3 kW, en stoppen dan op lage last. Bij een kamer net op het setpoint volgt na de rusttijd van 4 min de volgende start met hetzelfde patroon.
+
+issue #1140: [Bug] Duo schakelt bij elke start de tweede unit bij tijdens de aanloop van de eerste - Op 24 december, 03:08-09:08, buiten 10-11 °C, kamer op setpoint, gebeurde dit bij alle zes starts:
+
+issue #1140: [Bug] Duo schakelt bij elke start de tweede unit bij tijdens de aanloop van de eerste - | Start HP2 (stand 1) | HP1 erbij ( better heat ) | |---|---| | 03:10:05 | 03:10:30 | | 05:01:30 | 05:02:00 | | 05:37:10 | 05:37:35 | | 06:13:01 | 06:13:26 | | 08:00:51 | 08:01:21 | | 08:36:41 | 08:37:06 |
+
+issue #1140: [Bug] Duo schakelt bij elke start de tweede unit bij tijdens de aanloop van de eerste - In de decision log van 17 tot 24 december kreeg 21 van de 22 starts met HP2 voorop binnen 20-35 s HP1 erbij.
+
+issue #1140: [Bug] Duo schakelt bij elke start de tweede unit bij tijdens de aanloop van de eerste - - Een V1.5 meldt na de start 20-30 s lang 3-29 Hz. In de opname: 0 → 3 → 10 → 29 → 39 → 45 → 44 → 34 → 30 Hz in ongeveer een minuut. - Snapshot::frequency() ( oq compressor feedback logic.h ) geeft voor de huidige stand de gemeten frequentie. Het laagste punt van de V1/V1.5-kaart is 30 Hz, dus onder 30 Hz heeft het model voor die stand geen voorspelling: elke kandidaat met de startende unit op zijn stand is ongeldig, ook het huidige paar. - Daardoor is may settle in oq power house runtime.h onwaar en wordt feedback hold level 0. De hold die de stand tijdens het inregelen moet vasthouden, valt weg. - Zonder hold zoekt de dispatcher andere standen en de tweede unit ( better heat ). In de opname wisselt de startende unit tussen stand 1 en 2 (03:10 1+2, 05:02 2+2) en schakelt de andere bij.
+
+issue #1140: [Bug] Duo schakelt bij elke start de tweede unit bij tijdens de aanloop van de eerste - De feedback in het model kwam met v0.59 ( 930881a2 , 2026-11-08). Bij koud weer valt het weinig op, omdat de tweede unit dan toch nodig is, en met Langer doorverwarmen aan zijn er weinig starts. Bij 10-11 °C en een pendelende installatie gebeurt het elke run.
+
+issue #1140: [Bug] Duo schakelt bij elke start de tweede unit bij tijdens de aanloop van de eerste - De startende unit blijft op zijn stand tot hij die haalt. De tweede unit schakelt alleen bij als de vraag dat vraagt, niet omdat de eerste nog aan het opstarten is.
+
+issue #1140: [Bug] Duo schakelt bij elke start de tweede unit bij tijdens de aanloop van de eerste - 1. Duo V1.5, Power House, mild weer (rond 10 °C), lage warmtevraag (onder ~2,4 kW). 2. Laat de installatie starten vanuit stilstand. 3. Bekijk de decision log: source start van de lead met room demand , 20-35 s later topology change naar duo met better heat .
+
+issue #1140: [Bug] Duo schakelt bij elke start de tweede unit bij tijdens de aanloop van de eerste - gezien op v0.64 en v0.67 (fork Rickvdt/OpenQuatt , Power House-code gelijk aan upstream op dit punt); de code is sinds v0.59 aanwezig en op dev ( bbac7d4b ) ongewijzigd.
+
+issue #1140: [Bug] Duo schakelt bij elke start de tweede unit bij tijdens de aanloop van de eerste - text 08:00:51 topology change HP2 room demand idle - single 0 1 08:00:51 source start HP2 room demand idle - active 08:01:07 hp start confirmed HP2 08:01:21 topology change BOTH better heat single - duo 1 1 08:01:21 source start HP1 better heat idle - active 08:31:31 topology change HP1 better heat duo - single 08:31:31 heating stop context HP2 ph low load (P 1455 W, stopgrens 1600 W) 08:32:31 source stop HP1 ph low load
+
+issue #1140: [Bug] Duo schakelt bij elke start de tweede unit bij tijdens de aanloop van de eerste - bijgevoegd: openquatt-debug-recording-2026-12-24 08-08-36-000Z.oqdebug.json , 03:08-09:08 lokale tijd; de starts staan in de tabel hierboven.
+
+issue #1140: [Bug] Duo schakelt bij elke start de tweede unit bij tijdens de aanloop van de eerste - Offline nagespeeld met de echte dispatcher-, feedback- en V1.5-modelcode in een gesloten lus (gesimuleerde ODU met de opgenomen aanloop): het heen en weer springen tussen stand 1 en 2 tijdens de aanloop is reproduceerbaar, het bijschakelen van de tweede unit zelf niet; daar spelen invoer buiten de dispatcher mee. Een fix volgt als PR.
 
 issue #1123 (enhancement): [Feature Request] SG Ready ondersteuning voor externe energiesturing (o.a. evcc) - Ik gebruik OpenQuatt voor het aansturen van mijn Quatt-warmtepomp en evcc als centraal Home Energy Management System (HEMS) voor het aansturen van mijn EV-lader en thuisbatterij.
 
